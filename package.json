@@ -1,0 +1,52 @@
+{
+  "name": "vector-forge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vector Forge — turn AI-rendered 3D illustration sheets into separate, editable SVG files.",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c magenta,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "start": "tsx server/index.ts",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:pipeline": "vitest run tests/pipeline.test.ts",
+    "test:api": "vitest run tests/api.test.ts",
+    "demo": "tsx scripts/demo.ts",
+    "profile": "tsx scripts/build-profile.ts"
+  },
+  "dependencies": {
+    "@neplex/vectorizer": "^0.1.0",
+    "archiver": "^7.0.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "sharp": "^0.34.4",
+    "tsx": "^4.20.7",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/archiver": "^6.0.3",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^22.19.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/supertest": "^6.0.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "concurrently": "^9.2.1",
+    "playwright": "^1.56.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "supertest": "^7.1.4",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.4",
+    "vitest": "^3.2.4"
+  }
+}
