@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="discSide" gradientUnits="userSpaceOnUse" x1="60" y1="140" x2="200" y2="230">
+      <stop offset="0" stop-color="#D2D2DF"/>
+      <stop offset="0.45" stop-color="#B6B6C6"/>
+      <stop offset="1" stop-color="#8E8EA0"/>
+    </linearGradient>
+    <radialGradient id="discFace" gradientUnits="userSpaceOnUse" cx="96" cy="86" r="130">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#F7F7FB"/>
+      <stop offset="0.8" stop-color="#E9E9F2"/>
+      <stop offset="1" stop-color="#D9D9E5"/>
+    </radialGradient>
+    <linearGradient id="violet" gradientUnits="userSpaceOnUse" x1="120" y1="40" x2="205" y2="130">
+      <stop offset="0" stop-color="#CBB9FD"/>
+      <stop offset="0.45" stop-color="#A184EE"/>
+      <stop offset="1" stop-color="#7A55D8"/>
+    </linearGradient>
+    <linearGradient id="violetEdge" gradientUnits="userSpaceOnUse" x1="120" y1="64" x2="205" y2="155">
+      <stop offset="0" stop-color="#8A64DC"/>
+      <stop offset="1" stop-color="#5A38AE"/>
+    </linearGradient>
+    <linearGradient id="edgeLight" gradientUnits="userSpaceOnUse" x1="44" y1="60" x2="140" y2="190">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="softShadow" gradientUnits="userSpaceOnUse" cx="136" cy="222" r="116">
+      <stop offset="0" stop-color="#6E6E8C" stop-opacity="0.3"/>
+      <stop offset="0.55" stop-color="#6E6E8C" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#6E6E8C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="pie-chart">
+    <ellipse id="shadow" cx="136" cy="220" rx="112" ry="24" fill="url(#softShadow)"/>
+    <path id="disc-side" d="M44 124 A84 84 0 0 0 212 124 L212 150 A84 84 0 0 1 44 150 Z" fill="url(#discSide)"/>
+    <circle id="disc" cx="128" cy="124" r="84" fill="url(#discFace)"/>
+    <circle id="disc-highlight" cx="128" cy="124" r="83" fill="none"
+            stroke="url(#edgeLight)" stroke-width="3"/>
+
+    <path id="slice-side" d="M128 148 L128 64 A84 84 0 0 1 200.7 106 Z" fill="url(#violetEdge)"/>
+    <path id="slice" d="M128 124 L128 40 A84 84 0 0 1 200.7 82 Z" fill="url(#violet)"/>
+    <path id="slice-glint" d="M129 46 A84 84 0 0 1 196 84" fill="none"
+          stroke="#E7DFFE" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+
+    <path id="disc-divider" d="M128 124 L64 188" fill="none" stroke="#C6C6D5" stroke-width="4" stroke-linecap="round"/>
+    <path id="slice-divider" d="M128 40 L128 124" fill="none" stroke="#E7DFFE" stroke-opacity="0.45" stroke-width="4"/>
+  </g>
+</svg>

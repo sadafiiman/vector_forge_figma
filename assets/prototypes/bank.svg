@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="50" y1="70" x2="200" y2="210">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.42" stop-color="#F7F7FB"/>
+      <stop offset="0.78" stop-color="#EBEBF3"/>
+      <stop offset="1" stop-color="#DCDCE7"/>
+    </linearGradient>
+    <linearGradient id="pedimentEdge" gradientUnits="userSpaceOnUse" x1="90" y1="90" x2="230" y2="150">
+      <stop offset="0" stop-color="#C4C4D2"/>
+      <stop offset="0.5" stop-color="#A8A8B8"/>
+      <stop offset="1" stop-color="#8C8C9E"/>
+    </linearGradient>
+    <linearGradient id="columnFace" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#F4F4F9"/>
+      <stop offset="0.8" stop-color="#E4E4EE"/>
+      <stop offset="1" stop-color="#D0D0DE"/>
+    </linearGradient>
+    <linearGradient id="edgeLight" gradientUnits="userSpaceOnUse" x1="46" y1="70" x2="150" y2="140">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="emblem" gradientUnits="userSpaceOnUse" cx="122" cy="90" r="22">
+      <stop offset="0" stop-color="#D3C4FE"/>
+      <stop offset="0.45" stop-color="#A689F0"/>
+      <stop offset="1" stop-color="#7A55D8"/>
+    </radialGradient>
+    <radialGradient id="softShadow" gradientUnits="userSpaceOnUse" cx="134" cy="216" r="118">
+      <stop offset="0" stop-color="#6E6E8C" stop-opacity="0.3"/>
+      <stop offset="0.55" stop-color="#6E6E8C" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#6E6E8C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="bank">
+    <ellipse id="shadow" cx="134" cy="214" rx="114" ry="24" fill="url(#softShadow)"/>
+
+    <polygon id="pediment-edge" points="136,74 48,120 224,120" fill="url(#pedimentEdge)"/>
+    <polygon id="pediment" points="128,66 40,112 216,112" fill="url(#face)"/>
+    <polygon id="pediment-shade" points="128,66 40,112 128,112" fill="#000000" fill-opacity="0.022"/>
+    <path id="pediment-highlight" d="M128 68 L42 112" fill="none" stroke="url(#edgeLight)" stroke-width="4"/>
+
+    <g id="emblem">
+      <circle id="emblem-ring" cx="128" cy="96" r="19" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="2.5"/>
+      <circle id="emblem-face" cx="128" cy="96" r="13" fill="url(#emblem)"/>
+      <ellipse id="emblem-glint" cx="124" cy="92" rx="4" ry="3" fill="#F2ECFF" fill-opacity="0.85"/>
+    </g>
+
+    <rect id="entablature-edge" x="61" y="120" width="148" height="16" rx="4" fill="#A8A8B8"/>
+    <rect id="entablature" x="56" y="112" width="148" height="16" rx="4" fill="url(#face)"/>
+
+    <g id="columns">
+      <g id="column-1"><rect x="56" y="128" width="17" height="58" rx="6" fill="url(#columnFace)"/></g>
+      <g id="column-2"><rect x="88" y="128" width="17" height="58" rx="6" fill="url(#columnFace)"/></g>
+      <g id="column-3"><rect x="120" y="128" width="17" height="58" rx="6" fill="url(#columnFace)"/></g>
+      <g id="column-4"><rect x="152" y="128" width="17" height="58" rx="6" fill="url(#columnFace)"/></g>
+      <g id="column-5"><rect x="184" y="128" width="17" height="58" rx="6" fill="url(#columnFace)"/></g>
+    </g>
+
+    <rect id="step-top" x="58" y="184" width="140" height="13" rx="4" fill="#C6C6D4"/>
+    <rect id="step-base-edge" x="53" y="205" width="164" height="15" rx="4" fill="#8E8EA0"/>
+    <rect id="step-base" x="48" y="196" width="164" height="15" rx="4" fill="#B4B4C4"/>
+  </g>
+</svg>

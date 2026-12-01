@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="60" y1="40" x2="210" y2="212">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.4" stop-color="#F6F6FA"/>
+      <stop offset="0.75" stop-color="#E9E9F1"/>
+      <stop offset="1" stop-color="#DBDBE6"/>
+    </linearGradient>
+    <linearGradient id="slabEdge" gradientUnits="userSpaceOnUse" x1="60" y1="150" x2="230" y2="230">
+      <stop offset="0" stop-color="#C2C2D0"/>
+      <stop offset="0.5" stop-color="#ACACBC"/>
+      <stop offset="1" stop-color="#8E8EA0"/>
+    </linearGradient>
+    <linearGradient id="keyFace" gradientUnits="userSpaceOnUse" x1="50" y1="60" x2="200" y2="200">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#F7F7FB"/>
+      <stop offset="1" stop-color="#E6E6EF"/>
+    </linearGradient>
+    <linearGradient id="edgeLight" gradientUnits="userSpaceOnUse" x1="36" y1="48" x2="150" y2="200">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="violet" gradientUnits="userSpaceOnUse" x1="60" y1="70" x2="200" y2="200">
+      <stop offset="0" stop-color="#CBB9FD"/>
+      <stop offset="0.45" stop-color="#A184EE"/>
+      <stop offset="1" stop-color="#7A55D8"/>
+    </linearGradient>
+    <linearGradient id="barLight" gradientUnits="userSpaceOnUse" x1="0" y1="-6" x2="0" y2="6">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="softShadow" gradientUnits="userSpaceOnUse" cx="132" cy="226" r="120">
+      <stop offset="0" stop-color="#6E6E8C" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#6E6E8C" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#6E6E8C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="calculator">
+    <ellipse id="shadow" cx="132" cy="224" rx="118" ry="26" fill="url(#softShadow)"/>
+    <g id="tilt" transform="rotate(-7 128 128)">
+      <rect id="panel-edge" x="46" y="58" width="180" height="162" rx="30" fill="url(#slabEdge)"/>
+      <rect id="panel-edge-dark" x="46" y="58" width="180" height="162" rx="30" fill="#8E8EA0" fill-opacity="0.22"/>
+
+      <rect id="panel" x="36" y="48" width="180" height="162" rx="30" fill="url(#face)"/>
+      <rect id="panel-highlight" x="37.5" y="49.5" width="177" height="159" rx="28.5" fill="none"
+            stroke="url(#edgeLight)" stroke-width="3"/>
+
+      <g id="key-minus">
+        <rect id="minus-recess" x="49" y="64" width="70" height="58" rx="18" fill="#A9A9BA" fill-opacity="0.5"/>
+        <rect id="minus-face" x="50" y="63" width="70" height="58" rx="18" fill="url(#keyFace)"/>
+        <rect id="minus-bar" x="68" y="88" width="34" height="9" rx="4.5" fill="url(#violet)" stroke="url(#barLight)" stroke-width="2"/>
+      </g>
+
+      <g id="key-plus">
+        <rect id="plus-recess" x="133" y="64" width="70" height="58" rx="18" fill="#A9A9BA" fill-opacity="0.5"/>
+        <rect id="plus-face" x="134" y="63" width="70" height="58" rx="18" fill="url(#keyFace)"/>
+        <rect id="plus-bar-h" x="152" y="88" width="34" height="9" rx="4.5" fill="url(#violet)" stroke="url(#barLight)" stroke-width="2"/>
+        <rect id="plus-bar-v" x="164.5" y="75.5" width="9" height="34" rx="4.5" fill="url(#violet)" stroke="url(#barLight)" stroke-width="2"/>
+      </g>
+
+      <g id="key-times">
+        <rect id="times-recess" x="49" y="136" width="70" height="58" rx="18" fill="#A9A9BA" fill-opacity="0.5"/>
+        <rect id="times-face" x="50" y="135" width="70" height="58" rx="18" fill="url(#keyFace)"/>
+        <rect id="times-bar-1" x="68" y="159.5" width="34" height="9" rx="4.5" fill="url(#violet)" stroke="url(#barLight)" stroke-width="2" transform="rotate(45 85 164)"/>
+        <rect id="times-bar-2" x="68" y="159.5" width="34" height="9" rx="4.5" fill="url(#violet)" stroke="url(#barLight)" stroke-width="2" transform="rotate(-45 85 164)"/>
+      </g>
+
+      <g id="key-equals">
+        <rect id="equals-recess" x="133" y="136" width="70" height="58" rx="18" fill="#A9A9BA" fill-opacity="0.5"/>
+        <rect id="equals-face" x="134" y="135" width="70" height="58" rx="18" fill="url(#keyFace)"/>
+        <rect id="equals-bar-1" x="152" y="150" width="34" height="9" rx="4.5" fill="url(#violet)" stroke="url(#barLight)" stroke-width="2"/>
+        <rect id="equals-bar-2" x="152" y="166" width="34" height="9" rx="4.5" fill="url(#violet)" stroke="url(#barLight)" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

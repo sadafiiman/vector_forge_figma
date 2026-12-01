@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="60" y1="30" x2="210" y2="215">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.42" stop-color="#F6F6FA"/>
+      <stop offset="0.78" stop-color="#E8E8F1"/>
+      <stop offset="1" stop-color="#D8D8E4"/>
+    </linearGradient>
+    <linearGradient id="shieldEdge" gradientUnits="userSpaceOnUse" x1="70" y1="100" x2="220" y2="230">
+      <stop offset="0" stop-color="#C6C6D4"/>
+      <stop offset="0.5" stop-color="#ABABBB"/>
+      <stop offset="1" stop-color="#8C8C9E"/>
+    </linearGradient>
+    <linearGradient id="bevel" gradientUnits="userSpaceOnUse" x1="80" y1="50" x2="190" y2="200">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#F4F4F9"/>
+      <stop offset="1" stop-color="#E3E3ED"/>
+    </linearGradient>
+    <linearGradient id="edgeLight" gradientUnits="userSpaceOnUse" x1="60" y1="36" x2="150" y2="190">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="violet" gradientUnits="userSpaceOnUse" x1="70" y1="90" x2="180" y2="170">
+      <stop offset="0" stop-color="#CBB9FD"/>
+      <stop offset="0.45" stop-color="#A184EE"/>
+      <stop offset="1" stop-color="#7A55D8"/>
+    </linearGradient>
+    <linearGradient id="violetEdge" gradientUnits="userSpaceOnUse" x1="80" y1="110" x2="170" y2="170">
+      <stop offset="0" stop-color="#855FE0"/>
+      <stop offset="1" stop-color="#5F3DB6"/>
+    </linearGradient>
+    <radialGradient id="softShadow" gradientUnits="userSpaceOnUse" cx="134" cy="222" r="116">
+      <stop offset="0" stop-color="#6E6E8C" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#6E6E8C" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#6E6E8C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="shield-growth">
+    <ellipse id="shadow" cx="134" cy="222" rx="112" ry="24" fill="url(#softShadow)"/>
+    <path id="shield-edge" transform="translate(12 12)" fill="url(#shieldEdge)"
+      d="M128 36 C160 54 186 60 196 64 C196 126 184 182 128 220 C72 182 60 126 60 64 C70 60 96 54 128 36 Z"/>
+    <path id="shield" fill="url(#face)"
+      d="M128 30 C160 48 186 54 196 58 C196 120 184 176 128 214 C72 176 60 120 60 58 C70 54 96 48 128 30 Z"/>
+    <path id="shield-bevel" fill="url(#bevel)"
+      d="M128 46 C154 60 176 66 184 69 C184 118 174 162 128 194 C82 162 72 118 72 69 C80 66 102 60 128 46 Z"/>
+    <path id="shield-highlight" fill="none" stroke="url(#edgeLight)" stroke-width="3.5"
+      d="M128 32 C160 50 186 56 195 60 C195 120 183 175 128 212"/>
+
+    <g id="growth-arrow">
+      <path id="arrow-edge" d="M86 152 L110 128 L128 146 L164 106" fill="none" stroke="url(#violetEdge)"
+            stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="arrow-head-edge" d="M181 94 L152.6 102.2 L170.2 119.8 Z" fill="url(#violetEdge)"/>
+      <path id="arrow-line" d="M84 150 L108 126 L126 144 L162 104" fill="none" stroke="url(#violet)"
+            stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="arrow-head" d="M178 92 L151 100 L168 117 Z" fill="url(#violet)"/>
+      <path id="arrow-glint" d="M84 146 L108 122 L124 138" fill="none" stroke="#E3DAFE"
+            stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

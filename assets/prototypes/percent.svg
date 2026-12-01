@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="60" y1="30" x2="210" y2="220">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.4" stop-color="#F6F6FA"/>
+      <stop offset="0.75" stop-color="#E9E9F1"/>
+      <stop offset="1" stop-color="#D9D9E5"/>
+    </linearGradient>
+    <linearGradient id="starEdge" gradientUnits="userSpaceOnUse" x1="60" y1="120" x2="230" y2="240">
+      <stop offset="0" stop-color="#C6C6D4"/>
+      <stop offset="0.5" stop-color="#ADADBD"/>
+      <stop offset="1" stop-color="#8E8EA0"/>
+    </linearGradient>
+    <linearGradient id="edgeLight" gradientUnits="userSpaceOnUse" x1="40" y1="30" x2="150" y2="200">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="violet" gradientUnits="userSpaceOnUse" x1="70" y1="60" x2="190" y2="200">
+      <stop offset="0" stop-color="#CBB9FD"/>
+      <stop offset="0.45" stop-color="#A184EE"/>
+      <stop offset="1" stop-color="#7A55D8"/>
+    </linearGradient>
+    <linearGradient id="violetEdge" gradientUnits="userSpaceOnUse" x1="80" y1="90" x2="180" y2="180">
+      <stop offset="0" stop-color="#855FE0"/>
+      <stop offset="1" stop-color="#5F3DB6"/>
+    </linearGradient>
+    <radialGradient id="softShadow" gradientUnits="userSpaceOnUse" cx="136" cy="222" r="118">
+      <stop offset="0" stop-color="#6E6E8C" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#6E6E8C" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#6E6E8C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="percent">
+    <ellipse id="shadow" cx="136" cy="222" rx="116" ry="24" fill="url(#softShadow)"/>
+    <polygon id="star-edge" transform="translate(12 12)" fill="url(#starEdge)"
+      points="128,35 154.8,70.3 198.7,64.3 192.7,108.2 228,135 192.7,161.8 198.7,205.7 154.8,199.7 128,235 101.2,199.7 57.3,205.7 63.3,161.8 28,135 63.3,108.2 57.3,64.3 101.2,70.3"/>
+    <polygon id="star" fill="url(#face)" stroke="url(#face)" stroke-width="12" stroke-linejoin="round"
+      points="128,28 154.8,63.3 198.7,57.3 192.7,101.2 228,128 192.7,154.8 198.7,198.7 154.8,192.7 128,228 101.2,192.7 57.3,198.7 63.3,154.8 28,128 63.3,101.2 57.3,57.3 101.2,63.3"/>
+    <polygon id="star-highlight" fill="none" stroke="url(#edgeLight)" stroke-width="4" stroke-linejoin="round"
+      points="128,28 154.8,63.3 198.7,57.3 192.7,101.2 228,128 192.7,154.8 198.7,198.7 154.8,192.7 128,228 101.2,192.7 57.3,198.7 63.3,154.8 28,128 63.3,101.2 57.3,57.3 101.2,63.3"/>
+
+    <g id="percent-glyph">
+      <g id="ring-top">
+        <circle cx="106" cy="103" r="16" fill="none" stroke="url(#violetEdge)" stroke-width="12"/>
+        <circle cx="105" cy="101" r="16" fill="none" stroke="url(#violet)" stroke-width="9"/>
+      </g>
+      <g id="ring-bottom">
+        <circle cx="152" cy="155" r="16" fill="none" stroke="url(#violetEdge)" stroke-width="12"/>
+        <circle cx="151" cy="153" r="16" fill="none" stroke="url(#violet)" stroke-width="9"/>
+      </g>
+      <g id="bar">
+        <rect x="120" y="91" width="15" height="76" rx="7.5" fill="url(#violetEdge)" transform="rotate(34 128 129)"/>
+        <rect x="121" y="89" width="12" height="76" rx="6" fill="url(#violet)" transform="rotate(34 128 129)"/>
+      </g>
+    </g>
+  </g>
+</svg>

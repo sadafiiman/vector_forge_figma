@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="shackle" gradientUnits="userSpaceOnUse" x1="86" y1="70" x2="176" y2="140">
+      <stop offset="0" stop-color="#D3C4FE"/>
+      <stop offset="0.4" stop-color="#A689F0"/>
+      <stop offset="0.8" stop-color="#855FE0"/>
+      <stop offset="1" stop-color="#6A44C8"/>
+    </linearGradient>
+    <radialGradient id="bodyFace" gradientUnits="userSpaceOnUse" cx="98" cy="130" r="92">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#F5F5FA"/>
+      <stop offset="0.85" stop-color="#E7E7F0"/>
+      <stop offset="1" stop-color="#D5D5E2"/>
+    </radialGradient>
+    <radialGradient id="plateFace" gradientUnits="userSpaceOnUse" cx="104" cy="138" r="70">
+      <stop offset="0" stop-color="#F2F2F7"/>
+      <stop offset="0.7" stop-color="#E8E8F1"/>
+      <stop offset="1" stop-color="#DCDCE8"/>
+    </radialGradient>
+    <radialGradient id="hubBall" gradientUnits="userSpaceOnUse" cx="120" cy="156" r="26">
+      <stop offset="0" stop-color="#DCD0FE"/>
+      <stop offset="0.45" stop-color="#A98BF0"/>
+      <stop offset="1" stop-color="#6E45CB"/>
+    </radialGradient>
+    <linearGradient id="edgeLight" gradientUnits="userSpaceOnUse" x1="70" y1="100" x2="190" y2="220">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="softShadow" gradientUnits="userSpaceOnUse" cx="136" cy="222" r="114">
+      <stop offset="0" stop-color="#6E6E8C" stop-opacity="0.3"/>
+      <stop offset="0.55" stop-color="#6E6E8C" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#6E6E8C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="padlock-dial">
+    <ellipse id="shadow" cx="136" cy="220" rx="110" ry="24" fill="url(#softShadow)"/>
+
+    <path id="shackle-edge" transform="translate(8 8)" d="M96 128 V96 a36 36 0 0 1 72 0 V128" fill="none"
+          stroke="#6A44C8" stroke-width="27" stroke-linecap="round" stroke-opacity="0.9"/>
+    <path id="shackle" d="M94 126 V94 a36 36 0 0 1 72 0 V126" fill="none"
+          stroke="url(#shackle)" stroke-width="27" stroke-linecap="round"/>
+    <path id="shackle-glint" d="M102 98 a28 28 0 0 1 56 0" fill="none"
+          stroke="#E4DBFE" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round"/>
+
+    <circle id="body-edge" cx="136" cy="172" r="66" fill="#A2A2B4"/>
+    <circle id="body" cx="128" cy="164" r="66" fill="url(#bodyFace)"/>
+    <circle id="body-highlight" cx="128" cy="164" r="65" fill="none"
+            stroke="url(#edgeLight)" stroke-width="3"/>
+    <circle id="dial-plate" cx="128" cy="164" r="51" fill="url(#plateFace)"/>
+
+    <g id="dial-ribs" fill="#D3D3E0">
+      <g transform="rotate(0 128 164)"><rect x="125.5" y="111" width="5" height="25" rx="2.5"/></g>
+      <g transform="rotate(30 128 164)"><rect x="125.5" y="111" width="5" height="25" rx="2.5"/></g>
+      <g transform="rotate(60 128 164)"><rect x="125.5" y="111" width="5" height="25" rx="2.5"/></g>
+      <g transform="rotate(90 128 164)"><rect x="125.5" y="111" width="5" height="25" rx="2.5"/></g>
+      <g transform="rotate(120 128 164)"><rect x="125.5" y="111" width="5" height="25" rx="2.5"/></g>
+      <g transform="rotate(150 128 164)"><rect x="125.5" y="111" width="5" height="25" rx="2.5"/></g>
+      <g transform="rotate(180 128 164)"><rect x="125.5" y="111" width="5" height="25" rx="2.5"/></g>
+      <g transform="rotate(210 128 164)"><rect x="125.5" y="111" width="5" height="25" rx="2.5"/></g>
+      <g transform="rotate(240 128 164)"><rect x="125.5" y="111" width="5" height="25" rx="2.5"/></g>
+      <g transform="rotate(270 128 164)"><rect x="125.5" y="111" width="5" height="25" rx="2.5"/></g>
+      <g transform="rotate(300 128 164)"><rect x="125.5" y="111" width="5" height="25" rx="2.5"/></g>
+      <g transform="rotate(330 128 164)"><rect x="125.5" y="111" width="5" height="25" rx="2.5"/></g>
+    </g>
+
+    <g id="dial-hub">
+      <circle id="hub-ring" cx="128" cy="164" r="23" fill="#F8F8FC"/>
+      <circle id="hub" cx="128" cy="164" r="17" fill="url(#hubBall)"/>
+      <ellipse id="hub-glint" cx="122" cy="157" rx="5.5" ry="4" fill="#F2ECFF" fill-opacity="0.85"/>
+    </g>
+  </g>
+</svg>

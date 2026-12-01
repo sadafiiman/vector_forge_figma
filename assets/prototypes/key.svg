@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="60" y1="50" x2="150" y2="140">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#F5F5FA"/>
+      <stop offset="0.8" stop-color="#E8E8F1"/>
+      <stop offset="1" stop-color="#D6D6E3"/>
+    </linearGradient>
+    <radialGradient id="headDome" gradientUnits="userSpaceOnUse" cx="88" cy="74" r="62">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#F4F4F9"/>
+      <stop offset="1" stop-color="#E2E2EC"/>
+    </radialGradient>
+    <linearGradient id="headEdge" gradientUnits="userSpaceOnUse" x1="100" y1="80" x2="170" y2="160">
+      <stop offset="0" stop-color="#C6C6D4"/>
+      <stop offset="1" stop-color="#9A9AAC"/>
+    </linearGradient>
+    <linearGradient id="blade" gradientUnits="userSpaceOnUse" x1="85" y1="130" x2="110" y2="130">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.4" stop-color="#F2F2F8"/>
+      <stop offset="1" stop-color="#C8C8D6"/>
+    </linearGradient>
+    <linearGradient id="edgeLight" gradientUnits="userSpaceOnUse" x1="60" y1="46" x2="140" y2="140">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="violet" gradientUnits="userSpaceOnUse" x1="70" y1="60" x2="140" y2="140">
+      <stop offset="0" stop-color="#CBB9FD"/>
+      <stop offset="0.45" stop-color="#A184EE"/>
+      <stop offset="1" stop-color="#7A55D8"/>
+    </linearGradient>
+    <radialGradient id="softShadow" gradientUnits="userSpaceOnUse" cx="140" cy="216" r="112">
+      <stop offset="0" stop-color="#6E6E8C" stop-opacity="0.26"/>
+      <stop offset="0.55" stop-color="#6E6E8C" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#6E6E8C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="key">
+    <ellipse id="shadow" cx="140" cy="214" rx="108" ry="24" fill="url(#softShadow)"/>
+
+    <g id="head">
+      <circle id="head-edge" cx="110" cy="96" r="46" fill="url(#headEdge)"/>
+      <circle id="head-face" cx="104" cy="90" r="46" fill="url(#headDome)"/>
+      <circle id="head-highlight" cx="104" cy="90" r="45" fill="none"
+              stroke="url(#edgeLight)" stroke-width="3"/>
+      <circle id="head-rim" cx="104" cy="90" r="38" fill="none"
+              stroke="url(#violet)" stroke-width="4.5" stroke-opacity="0.9"/>
+      <g id="fingerprint" fill="none" stroke="url(#violet)" stroke-width="4" stroke-linecap="round">
+        <path id="print-1" d="M92.7 85.9 A12 12 0 0 1 115.3 85.9"/>
+        <path id="print-2" d="M86.1 83.5 A19 19 0 0 1 121.9 83.5"/>
+        <path id="print-3" d="M79.6 81.1 A26 26 0 0 1 128.4 81.1"/>
+        <path id="print-4" d="M73 78.7 A33 33 0 0 1 135 78.7"/>
+      </g>
+    </g>
+
+    <g id="blade" transform="rotate(-40 104 128)">
+      <rect id="shaft-edge" x="89" y="126" width="20" height="118" rx="10" fill="#B0B0C2"/>
+      <rect id="shaft" x="85" y="122" width="20" height="118" rx="10" fill="url(#blade)"/>
+      <rect id="shaft-glint" x="88" y="128" width="4" height="100" rx="2" fill="#FFFFFF" fill-opacity="0.85"/>
+      <rect id="collar" x="85" y="130" width="20" height="14" fill="url(#violet)"/>
+      <rect id="tooth-1" x="66" y="184" width="24" height="12" rx="4" fill="#DCDCE7"/>
+      <rect id="tooth-2" x="66" y="202" width="18" height="12" rx="4" fill="#DCDCE7"/>
+      <rect id="tip" x="85" y="226" width="20" height="14" rx="7" fill="url(#violet)"/>
+    </g>
+  </g>
+</svg>

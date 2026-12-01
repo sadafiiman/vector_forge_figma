@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="60" y1="80" x2="220" y2="200">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.42" stop-color="#F7F7FB"/>
+      <stop offset="0.78" stop-color="#E9E9F2"/>
+      <stop offset="1" stop-color="#D8D8E5"/>
+    </linearGradient>
+    <linearGradient id="cardEdge" gradientUnits="userSpaceOnUse" x1="60" y1="140" x2="230" y2="220">
+      <stop offset="0" stop-color="#C2C2D0"/>
+      <stop offset="0.5" stop-color="#A8A8B8"/>
+      <stop offset="1" stop-color="#8C8C9E"/>
+    </linearGradient>
+    <linearGradient id="edgeLight" gradientUnits="userSpaceOnUse" x1="34" y1="76" x2="150" y2="190">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="chip" gradientUnits="userSpaceOnUse" x1="52" y1="96" x2="104" y2="140">
+      <stop offset="0" stop-color="#CBB9FD"/>
+      <stop offset="0.45" stop-color="#A184EE"/>
+      <stop offset="1" stop-color="#7A55D8"/>
+    </linearGradient>
+    <linearGradient id="chipEdge" gradientUnits="userSpaceOnUse" x1="56" y1="100" x2="104" y2="144">
+      <stop offset="0" stop-color="#855FE0"/>
+      <stop offset="1" stop-color="#5F3DB6"/>
+    </linearGradient>
+    <radialGradient id="softShadow" gradientUnits="userSpaceOnUse" cx="136" cy="208" r="118">
+      <stop offset="0" stop-color="#6E6E8C" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#6E6E8C" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#6E6E8C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="credit-card">
+    <ellipse id="shadow" cx="136" cy="206" rx="116" ry="24" fill="url(#softShadow)"/>
+    <g transform="rotate(-4 128 134)">
+      <rect id="card-edge" x="42" y="88" width="188" height="112" rx="20" fill="url(#cardEdge)"/>
+      <rect id="card" x="34" y="80" width="188" height="112" rx="20" fill="url(#face)"/>
+      <rect id="card-highlight" x="35.5" y="81.5" width="185" height="109" rx="18.5" fill="none"
+            stroke="url(#edgeLight)" stroke-width="3"/>
+
+      <g id="chip">
+        <rect id="chip-edge" x="56" y="102" width="48" height="38" rx="10" fill="url(#chipEdge)"/>
+        <rect id="chip-face" x="53" y="99" width="48" height="38" rx="10" fill="url(#chip)"/>
+        <rect id="chip-line-1" x="68" y="101" width="3.5" height="34" fill="#F2ECFF" fill-opacity="0.6"/>
+        <rect id="chip-line-2" x="84" y="101" width="3.5" height="34" fill="#F2ECFF" fill-opacity="0.6"/>
+        <rect id="chip-core" x="71" y="111" width="13" height="14" rx="3.5" fill="#F7F2FF" fill-opacity="0.9"/>
+      </g>
+
+      <g id="number-dots" fill="#C6C6D4">
+        <rect id="dot-1" x="54" y="156" width="28" height="15" rx="5.5"/>
+        <rect id="dot-2" x="92" y="156" width="28" height="15" rx="5.5"/>
+        <rect id="dot-3" x="130" y="156" width="28" height="15" rx="5.5"/>
+        <rect id="dot-4" x="168" y="156" width="28" height="15" rx="5.5"/>
+      </g>
+
+      <g id="stripe">
+        <rect id="stripe-1" x="54" y="122" width="84" height="8" rx="4" fill="#D2D2DF"/>
+        <rect id="stripe-2" x="54" y="136" width="60" height="8" rx="4" fill="#D8D8E4"/>
+      </g>
+    </g>
+  </g>
+</svg>

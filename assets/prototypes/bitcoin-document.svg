@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="70" y1="40" x2="200" y2="210">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.4" stop-color="#F7F7FB"/>
+      <stop offset="0.75" stop-color="#EAEAF2"/>
+      <stop offset="1" stop-color="#DBDBE6"/>
+    </linearGradient>
+    <linearGradient id="sheetEdge" gradientUnits="userSpaceOnUse" x1="80" y1="60" x2="220" y2="220">
+      <stop offset="0" stop-color="#C6C6D4"/>
+      <stop offset="0.5" stop-color="#ADADBD"/>
+      <stop offset="1" stop-color="#8E8EA0"/>
+    </linearGradient>
+    <linearGradient id="foldShade" gradientUnits="userSpaceOnUse" x1="146" y1="44" x2="196" y2="94">
+      <stop offset="0" stop-color="#E2E2EC"/>
+      <stop offset="1" stop-color="#C4C4D4"/>
+    </linearGradient>
+    <linearGradient id="edgeLight" gradientUnits="userSpaceOnUse" x1="64" y1="44" x2="150" y2="180">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="coinFace" gradientUnits="userSpaceOnUse" cx="98" cy="98" r="52">
+      <stop offset="0" stop-color="#D3C4FE"/>
+      <stop offset="0.4" stop-color="#A689F0"/>
+      <stop offset="1" stop-color="#7A55D8"/>
+    </radialGradient>
+    <linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="178" y1="110" x2="196" y2="200">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#EFEFF5"/>
+      <stop offset="1" stop-color="#C6C6D4"/>
+    </linearGradient>
+    <linearGradient id="violet" gradientUnits="userSpaceOnUse" x1="176" y1="104" x2="196" y2="140">
+      <stop offset="0" stop-color="#C4B0FC"/>
+      <stop offset="0.5" stop-color="#9B7CE8"/>
+      <stop offset="1" stop-color="#7148CE"/>
+    </linearGradient>
+    <radialGradient id="softShadow" gradientUnits="userSpaceOnUse" cx="132" cy="214" r="116">
+      <stop offset="0" stop-color="#6E6E8C" stop-opacity="0.26"/>
+      <stop offset="0.55" stop-color="#6E6E8C" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#6E6E8C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="bitcoin-document">
+    <ellipse id="shadow" cx="132" cy="212" rx="112" ry="24" fill="url(#softShadow)"/>
+
+    <rect id="sheet-edge" x="76" y="58" width="132" height="158" rx="14" fill="url(#sheetEdge)"/>
+    <rect id="sheet-behind" x="68" y="50" width="132" height="158" rx="14" fill="#DCDCE7"/>
+
+    <g id="sheet">
+      <path id="sheet-body" d="M82 44 H150 L196 90 V188 Q196 202 182 202 H82 Q68 202 68 188 V58 Q68 44 82 44 Z"
+            fill="url(#face)"/>
+      <path id="sheet-fold" d="M150 44 L196 90 H164 Q150 90 150 76 Z" fill="url(#foldShade)"/>
+      <path id="sheet-fold-line" d="M150 44 L196 90" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+      <path id="sheet-highlight" d="M84 46.5 V190" fill="none" stroke="url(#edgeLight)" stroke-width="3"/>
+    </g>
+
+    <g id="coin">
+      <circle id="coin-edge" cx="114" cy="116" r="37" fill="#7A55D8" fill-opacity="0.55"/>
+      <circle id="coin-face" cx="110" cy="112" r="37" fill="url(#coinFace)"/>
+      <g id="coin-mark" fill="#F7F4FF">
+        <rect id="coin-stem" x="103" y="96" width="8" height="48" rx="4"/>
+        <path id="coin-bowl-top" d="M111 98 H121 A11 11 0 0 1 121 120 H111 Z"/>
+        <path id="coin-bowl-bottom" d="M111 120 H124 A12 12 0 0 1 124 144 H111 Z"/>
+        <rect id="coin-tick-top" x="104" y="88" width="5.5" height="10" rx="2.75"/>
+        <rect id="coin-tick-bottom" x="104" y="142" width="5.5" height="10" rx="2.75"/>
+      </g>
+    </g>
+
+    <g id="text-lines">
+      <rect id="line-1" x="88" y="162" width="80" height="9" rx="4.5" fill="#C4C4D4"/>
+      <rect id="line-2" x="88" y="178" width="80" height="9" rx="4.5" fill="#CACADA"/>
+      <rect id="line-3" x="88" y="194" width="50" height="9" rx="4.5" fill="#D6D6E2"/>
+    </g>
+
+    <g id="pen" transform="rotate(-24 188 152)">
+      <rect id="pen-edge" x="181" y="108" width="17" height="80" rx="8.5" fill="#B6B6C6"/>
+      <rect id="pen-body" x="178" y="104" width="17" height="80" rx="8.5" fill="url(#metal)"/>
+      <rect id="pen-clip" x="178" y="104" width="17" height="32" rx="8.5" fill="url(#violet)"/>
+      <rect id="pen-grip" x="178" y="164" width="17" height="12" fill="#D2D2DF"/>
+      <path id="pen-tip" d="M178 184 L186.5 206 L195 184 Z" fill="#C4C4D2"/>
+      <path id="pen-point" d="M182 195 L186.5 206 L191 195 Z" fill="#8B68E4"/>
+    </g>
+  </g>
+</svg>

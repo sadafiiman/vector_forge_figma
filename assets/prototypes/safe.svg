@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="50" y1="60" x2="190" y2="210">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#F5F5FA"/>
+      <stop offset="0.8" stop-color="#E7E7F0"/>
+      <stop offset="1" stop-color="#D8D8E4"/>
+    </linearGradient>
+    <linearGradient id="topFace" gradientUnits="userSpaceOnUse" x1="60" y1="46" x2="212" y2="80">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#F7F7FB"/>
+      <stop offset="1" stop-color="#E4E4EE"/>
+    </linearGradient>
+    <linearGradient id="sideFace" gradientUnits="userSpaceOnUse" x1="180" y1="60" x2="220" y2="200">
+      <stop offset="0" stop-color="#D2D2DE"/>
+      <stop offset="0.5" stop-color="#B6B6C6"/>
+      <stop offset="1" stop-color="#9494A6"/>
+    </linearGradient>
+    <linearGradient id="doorFace" gradientUnits="userSpaceOnUse" x1="60" y1="78" x2="165" y2="195">
+      <stop offset="0" stop-color="#F4F4F9"/>
+      <stop offset="0.5" stop-color="#E9E9F1"/>
+      <stop offset="1" stop-color="#D5D5E1"/>
+    </linearGradient>
+    <linearGradient id="edgeLight" gradientUnits="userSpaceOnUse" x1="38" y1="66" x2="150" y2="190">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="doorRim" gradientUnits="userSpaceOnUse" x1="60" y1="90" x2="160" y2="196">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#DEDEE8"/>
+      <stop offset="1" stop-color="#B0B0C0"/>
+    </linearGradient>
+    <linearGradient id="violet" gradientUnits="userSpaceOnUse" x1="80" y1="100" x2="140" y2="170">
+      <stop offset="0" stop-color="#C4B0FC"/>
+      <stop offset="0.45" stop-color="#9B7CE8"/>
+      <stop offset="1" stop-color="#7148CE"/>
+    </linearGradient>
+    <radialGradient id="hubBall" gradientUnits="userSpaceOnUse" cx="102" cy="129" r="28">
+      <stop offset="0" stop-color="#DCD0FE"/>
+      <stop offset="0.4" stop-color="#A98BF0"/>
+      <stop offset="1" stop-color="#6E45CB"/>
+    </radialGradient>
+    <radialGradient id="softShadow" gradientUnits="userSpaceOnUse" cx="126" cy="218" r="118">
+      <stop offset="0" stop-color="#6E6E8C" stop-opacity="0.3"/>
+      <stop offset="0.55" stop-color="#6E6E8C" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#6E6E8C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="safe">
+    <ellipse id="shadow" cx="126" cy="216" rx="116" ry="26" fill="url(#softShadow)"/>
+
+    <rect id="foot-left" x="64" y="196" width="22" height="14" rx="5" fill="#A9A9BA"/>
+    <rect id="foot-right" x="142" y="196" width="22" height="14" rx="5" fill="#A9A9BA"/>
+
+    <path id="side-face" d="M180 66 L214 52 L214 192 L180 206 Z" fill="url(#sideFace)"/>
+    <path id="top-face" d="M62 68 Q64 56 82 52 L98 52 L214 52 L180 66 Z" fill="url(#topFace)"/>
+
+    <rect id="body" x="38" y="66" width="142" height="140" rx="26" fill="url(#face)"/>
+    <rect id="body-highlight" x="39.5" y="67.5" width="139" height="137" rx="24.5" fill="none"
+          stroke="url(#edgeLight)" stroke-width="3"/>
+
+    <g id="door">
+      <rect id="door-recess" x="54" y="82" width="110" height="110" rx="21" fill="#A9A9BA" fill-opacity="0.45"/>
+      <rect id="door-face" x="57" y="85" width="104" height="104" rx="19" fill="url(#doorFace)"/>
+      <rect id="door-rim" x="58.5" y="86.5" width="101" height="101" rx="17.5" fill="none"
+            stroke="url(#doorRim)" stroke-width="3"/>
+    </g>
+
+    <g id="dial">
+      <g id="dial-spokes" fill="url(#violet)">
+        <rect id="spoke-up" x="102.5" y="98" width="11" height="32" rx="5.5"/>
+        <rect id="spoke-left" x="64" y="130.5" width="32" height="11" rx="5.5"/>
+        <rect id="spoke-down-right" x="102.5" y="136" width="11" height="34" rx="5.5" transform="rotate(-42 108 140)"/>
+      </g>
+      <circle id="dial-hub" cx="108" cy="136" r="21" fill="url(#hubBall)"/>
+      <ellipse id="dial-glint" cx="100" cy="128" rx="7" ry="5" fill="#F2ECFF" fill-opacity="0.75"/>
+    </g>
+
+    <g id="hardware">
+      <rect id="hinge-top" x="158" y="98" width="24" height="13" rx="5" fill="url(#metal)"/>
+      <rect id="hinge-bottom" x="158" y="150" width="24" height="13" rx="5" fill="url(#metal)"/>
+      <rect id="vent" x="66" y="162" width="26" height="12" rx="6" fill="url(#violet)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="coinSide" gradientUnits="userSpaceOnUse" x1="50" y1="150" x2="210" y2="230">
+      <stop offset="0" stop-color="#D2D2DF"/>
+      <stop offset="0.45" stop-color="#B4B4C5"/>
+      <stop offset="1" stop-color="#8C8C9E"/>
+    </linearGradient>
+    <radialGradient id="coinFace" gradientUnits="userSpaceOnUse" cx="92" cy="88" r="134">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.5" stop-color="#F7F7FB"/>
+      <stop offset="0.82" stop-color="#E8E8F1"/>
+      <stop offset="1" stop-color="#D6D6E3"/>
+    </radialGradient>
+    <radialGradient id="coinInner" gradientUnits="userSpaceOnUse" cx="100" cy="96" r="86">
+      <stop offset="0" stop-color="#FBFBFE"/>
+      <stop offset="0.7" stop-color="#F2F2F8"/>
+      <stop offset="1" stop-color="#E4E4EE"/>
+    </radialGradient>
+    <linearGradient id="violet" gradientUnits="userSpaceOnUse" x1="100" y1="70" x2="160" y2="190">
+      <stop offset="0" stop-color="#CBB9FD"/>
+      <stop offset="0.45" stop-color="#A184EE"/>
+      <stop offset="1" stop-color="#7A55D8"/>
+    </linearGradient>
+    <linearGradient id="violetEdge" gradientUnits="userSpaceOnUse" x1="105" y1="95" x2="165" y2="215">
+      <stop offset="0" stop-color="#855FE0"/>
+      <stop offset="1" stop-color="#5A38AE"/>
+    </linearGradient>
+    <linearGradient id="edgeLight" gradientUnits="userSpaceOnUse" x1="44" y1="60" x2="140" y2="190">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="softShadow" gradientUnits="userSpaceOnUse" cx="136" cy="222" r="116">
+      <stop offset="0" stop-color="#6E6E8C" stop-opacity="0.3"/>
+      <stop offset="0.55" stop-color="#6E6E8C" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#6E6E8C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="dollar-coin">
+    <ellipse id="shadow" cx="136" cy="222" rx="112" ry="24" fill="url(#softShadow)"/>
+    <path id="coin-side" d="M42 128 A86 86 0 0 0 214 128 L214 146 A86 86 0 0 1 42 146 Z" fill="url(#coinSide)"/>
+    <circle id="coin" cx="128" cy="128" r="86" fill="url(#coinFace)"/>
+    <circle id="coin-highlight" cx="128" cy="128" r="85" fill="none"
+            stroke="url(#edgeLight)" stroke-width="3"/>
+    <circle id="coin-inner" cx="128" cy="128" r="68" fill="url(#coinInner)"/>
+    <circle id="coin-inner-edge" cx="128" cy="128" r="68" fill="none" stroke="#E0E0EC" stroke-width="2"/>
+
+    <g id="dollar">
+      <g id="dollar-raised">
+        <rect id="dollar-bar-edge" x="123" y="76" width="14" height="108" rx="7" fill="url(#violetEdge)"/>
+        <path id="dollar-curve-edge" d="M155 102 C155 89 145 82 130 82 C115 82 105 89 105 102
+               C105 115 115 119 130 123 C145 127 155 131 155 144 C155 157 145 164 130 164
+               C115 164 105 157 105 144"
+              fill="none" stroke="url(#violetEdge)" stroke-width="14" stroke-linecap="round"/>
+      </g>
+      <rect id="dollar-bar" x="121" y="74" width="14" height="108" rx="7" fill="url(#violet)"/>
+      <path id="dollar-curve" d="M153 100 C153 87 143 80 128 80 C113 80 103 87 103 100
+             C103 113 113 117 128 121 C143 125 153 129 153 142 C153 155 143 162 128 162
+             C113 162 103 155 103 142"
+            fill="none" stroke="url(#violet)" stroke-width="14" stroke-linecap="round"/>
+      <path id="dollar-glint" d="M108 94 C110 88 117 84 126 83" fill="none"
+            stroke="#EFE9FE" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

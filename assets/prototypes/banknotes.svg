@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="noteFace" gradientUnits="userSpaceOnUse" x1="60" y1="80" x2="200" y2="180">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.42" stop-color="#F7F7FB"/>
+      <stop offset="0.78" stop-color="#EBEBF3"/>
+      <stop offset="1" stop-color="#DCDCE7"/>
+    </linearGradient>
+    <linearGradient id="edgeLight" gradientUnits="userSpaceOnUse" x1="44" y1="84" x2="140" y2="180">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="band" gradientUnits="userSpaceOnUse" x1="104" y1="80" x2="150" y2="200">
+      <stop offset="0" stop-color="#D3C4FE"/>
+      <stop offset="0.35" stop-color="#A689F0"/>
+      <stop offset="0.75" stop-color="#855FE0"/>
+      <stop offset="1" stop-color="#6A44C8"/>
+    </linearGradient>
+    <radialGradient id="softShadow" gradientUnits="userSpaceOnUse" cx="136" cy="208" r="116">
+      <stop offset="0" stop-color="#6E6E8C" stop-opacity="0.3"/>
+      <stop offset="0.55" stop-color="#6E6E8C" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#6E6E8C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="banknotes">
+    <ellipse id="shadow" cx="136" cy="204" rx="112" ry="24" fill="url(#softShadow)"/>
+    <g transform="rotate(-8 128 132)">
+      <rect id="note-4" x="48" y="106" width="160" height="86" rx="12" fill="#9E9EAE"/>
+      <rect id="note-3" x="46" y="99" width="160" height="86" rx="12" fill="#B2B2C2"/>
+      <rect id="note-2" x="44" y="92" width="160" height="86" rx="12" fill="#C8C8D6"/>
+      <rect id="note-1" x="42" y="85" width="160" height="86" rx="12" fill="url(#noteFace)"/>
+      <rect id="note-1-highlight" x="43.5" y="86.5" width="157" height="83" rx="10.5" fill="none"
+            stroke="url(#edgeLight)" stroke-width="3"/>
+
+      <g id="note-detail">
+        <circle id="note-portrait" cx="80" cy="122" r="15" fill="#C4C4D3"/>
+        <circle id="note-portrait-inner" cx="80" cy="122" r="8" fill="#D6D6E2"/>
+        <rect id="note-patch" x="112" y="110" width="34" height="24" rx="7" fill="#C8C8D6"/>
+        <rect id="note-line-1" x="112" y="144" width="34" height="7" rx="3.5" fill="#D6D6E2"/>
+        <rect id="note-line-2" x="112" y="157" width="34" height="7" rx="3.5" fill="#D6D6E2"/>
+      </g>
+
+      <g id="band">
+        <rect id="band-body" x="104" y="78" width="42" height="120" rx="8" fill="url(#band)"/>
+        <rect id="band-shade" x="132" y="78" width="14" height="120" rx="7" fill="#5F3DB6" fill-opacity="0.32"/>
+        <rect id="band-glint" x="108" y="82" width="6" height="112" rx="3" fill="#FFFFFF" fill-opacity="0.45"/>
+      </g>
+    </g>
+  </g>
+</svg>
