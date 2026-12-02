@@ -9,10 +9,11 @@ edit in Figma. It is not a tracing toy: it uses two complementary reconstruction
 engines and keeps whichever one matches the original pixels best, object by
 object.
 
-> Reference run: the supplied 12-object finance sheet becomes 12 SVGs with a
-> **mean MAE of 4.18 / 255 and mean SSIM of 0.922** at native resolution.
-> See [`output/reference/`](output/reference/) for the generated files, the ZIP
-> and the comparison report.
+> Reference run: the supplied 12-object finance sheet becomes 12 SVGs — each a
+> small set of **smooth, gradient-filled shapes you can actually edit in Figma**
+> (23 shapes per illustration, 160 fitted gradients, 2.7 MB total) at a
+> **mean MAE of 4.67 / 255**. See [`output/reference/`](output/reference/) for
+> the generated files, the ZIP and the comparison report.
 
 > 🇮🇷 **راهنمای گام‌به‌گام فارسی:** [`docs/TUTORIAL.fa.md`](docs/TUTORIAL.fa.md)
 
@@ -20,18 +21,25 @@ object.
 
 ## Why it looks like the render
 
-Most "image → SVG" tools trace one flat silhouette or quantise the image to a
-handful of poster colours, which destroys the soft studio light of a 3D render.
-Vector Forge instead runs two engines and picks a winner per object:
+Most "image → SVG" tools either trace thousands of tiny flat shading fragments
+(impossible to edit) or posterise the image to a handful of blocky colours
+(which destroys the soft studio light of a 3D render). Vector Forge has **two
+engines** and lets you choose the trade-off:
 
-| Engine | How it works | Best at |
-|--------|--------------|---------|
-| **Layered trace** | Colour-cluster tracing (VTracer) with a tuned background matte; every shading step becomes a path | Crisp edges, fine detail, text, hatching |
-| **Gradient regions** | k-means palette in **Lab** space, marching-squares regions with **sub-pixel** contours, and a **fitted linear gradient** per region | Smooth soft lighting, glossy faces, large ramps |
-| **Hybrid** (default) | Runs both, renders each candidate, and keeps the closer match by MAE/SSIM/coverage | Everything |
+| Engine | How it works | Output |
+|--------|--------------|--------|
+| **Gradient regions** *(default)* | k-means palette in **Lab** space → disjoint regions → smooth **sub-pixel** outlines → a **fitted linear gradient** per region | ~20–30 smooth shapes per icon — built for Figma |
+| **Layered trace** | Colour-cluster tracing with a tuned background matte; every shading step becomes its own path | Crisp edges and fine detail, but hundreds of paths |
+| **Hybrid** | Runs both, renders each candidate, keeps the closer match by MAE/SSIM/coverage | Best pixels; picks trace for detail-heavy objects |
 
-That is why the safe's curved side face keeps its gradient (gradient engine)
-while the calculator's recessed keys keep their crisp bevels (trace engine).
+The default **`editable`** preset uses the gradient engine: the safe's curved
+side face becomes one gradient shape instead of a stack of flat bands, and the
+whole icon stays a couple dozen selectable vectors. Switch the preset to
+**Balanced/High/Maximum** (hybrid) when you want maximum pixel fidelity and do
+not mind the extra paths.
+
+A light median pre-filter and contour smoothing remove JPEG noise and the
+pixel-grid staircase, so the outlines are curves a designer can reshape.
 
 The pipeline never embeds a raster: the output is `<path>` geometry with flat or
 gradient fills, grouped into semantic layers.
@@ -122,9 +130,10 @@ upload ─▶ decode ─▶ background/plate ─▶ hysteresis mask ─▶ conne
    silhouette is closed and hole-filled, the boundary is snapped to the
    half-coverage contour, and rim pixels borrow the nearest interior colour so
    the outline does not glow on a dark background.
-5. **Vector reconstruction** — both engines run, each is rendered at native crop
-   resolution and scored, the better result wins; the loop also tries a refined
-   pass when the first result is weak.
+5. **Vector reconstruction** — the selected engine (`quantized`, `contour` or
+   `hybrid`) builds the shapes; every candidate is rendered at native crop
+   resolution and scored, and the closer one wins. A refined pass runs only when
+   the first result is weak, so the default finishes in a single pass per object.
 6. **Export** — SVGs, sprite sheet, previews, a ZIP and a comparison report.
 
 ### Quality metrics
@@ -246,14 +255,17 @@ The tests use a throwaway `DATA_DIR`, so they never touch your projects.
 
 ## Honest limitations
 
+* **Editability vs pixels is a real trade-off.** The default `editable` preset
+  turns each icon into ~20–30 smooth, gradient-filled shapes — great to edit,
+  but it simplifies the very finest texture (e.g. the key's fingerprint becomes
+  dashes). The `Balanced/High/Maximum` presets keep far more detail as hundreds
+  of paths. Pick per project.
 * **Smooth gradients** are approximated per region by a fitted linear gradient;
-  a very complex multi-directional ramp (or true gradient meshes) may still show
-  mild banding. The gradient engine is measurably closer than flat tracing, but
-  it is not a raytracer.
-* **The `gradient regions` engine** places region boundaries from a colour
-  palette; on extremely low-contrast gradients the boundary can wobble by a
-  pixel. The hybrid loop falls back to the trace engine whenever that produces a
-  closer match.
+  a complex multi-directional ramp (or true gradient meshes) may still show mild
+  banding. It is not a raytracer.
+* **Region boundaries** come from a colour palette, so on an extremely
+  low-contrast ramp the edge can wobble by a pixel. Raise **Contour smoothing**
+  or palette size, or use the trace engine.
 * **Auto-naming** is exact for the bundled reference profile and best-effort
   (nearest-centroid) otherwise. Configure a vision provider for robust naming of
   arbitrary sheets, or just rename inline — names are metadata, never baked into
@@ -261,9 +273,9 @@ The tests use a throwaway `DATA_DIR`, so they never touch your projects.
 * **Very large sheets** are decoded at `MAX_DECODE_DIM` (2600 px longest edge);
   the output stays vector and scales cleanly, but detail finer than the decode
   resolution cannot be invented.
-* The first run of a large sheet takes a while (roughly 8 s per object at the
-  balanced preset, since both engines run and are validated). Use the `compact`
-  preset or `engine: contour` for a fast preview pass.
+* The first run takes roughly 6 s per object at the default preset. The
+  `compact` preset is the fastest; `High/Maximum` (hybrid) are the slowest
+  because both engines run and are validated.
 
 ---
 

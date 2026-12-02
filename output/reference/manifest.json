@@ -1,7 +1,7 @@
 {
-  "project": "Reference sheet",
-  "id": "9a568dcd-c577-48b1-a43b-5d2e3071013a",
-  "generatedAt": "2026-12-01T13:18:04.550Z",
+  "project": "reference",
+  "id": "b24a014a-f086-441c-8c6a-26ad7c04e1ca",
+  "generatedAt": "2026-12-02T12:05:39.105Z",
   "source": {
     "filename": "reference.jpg",
     "width": 1454,
@@ -27,13 +27,13 @@
     "thresholdMode": "auto"
   },
   "vector": {
-    "preset": "balanced",
-    "engine": "hybrid",
-    "paletteSize": 20,
-    "contourSmooth": 2.5,
+    "preset": "editable",
+    "engine": "quantized",
+    "paletteSize": 22,
+    "contourSmooth": 3,
     "upscale": 3,
-    "layerDifference": 6,
-    "filterSpeckle": 2,
+    "layerDifference": 22,
+    "filterSpeckle": 14,
     "colorPrecision": 8,
     "pathPrecision": 2,
     "cornerThreshold": 60,
@@ -50,12 +50,12 @@
   "stats": {
     "objectCount": 12,
     "readyCount": 12,
-    "totalPaths": 6258,
-    "totalBytes": 4844657,
-    "meanMae": 4.18,
-    "meanSsim": 0.9216,
-    "meanDetail": 0.892,
-    "durationMs": 109670,
+    "totalPaths": 276,
+    "totalBytes": 2749647,
+    "meanMae": 4.67,
+    "meanSsim": 0.8945,
+    "meanDetail": 0.884,
+    "durationMs": 70661,
     "vectorShare": 100
   },
   "objects": [
@@ -70,24 +70,24 @@
         "h": 200
       },
       "viewBox": "0 0 992 864",
-      "pathCount": 21,
-      "bytes": 255935,
+      "pathCount": 23,
+      "bytes": 277291,
       "layers": [
         {
           "id": "layer-surface-mid-0",
           "role": "surface-mid",
           "paths": 1,
-          "color": "#e5e5e5"
+          "color": "#e8e8e7"
         },
         {
           "id": "layer-surface-light-1",
           "role": "surface-light",
-          "paths": 3,
+          "paths": 2,
           "color": "#cccccc"
         },
         {
-          "id": "layer-surface-dark-2",
-          "role": "surface-dark",
+          "id": "layer-surface-highlight-2",
+          "role": "surface-highlight",
           "paths": 1,
           "color": "#cccccc"
         },
@@ -98,20 +98,20 @@
           "color": "#cccccc"
         },
         {
-          "id": "layer-surface-highlight-4",
-          "role": "surface-highlight",
+          "id": "layer-surface-dark-4",
+          "role": "surface-dark",
           "paths": 1,
           "color": "#cccccc"
         },
         {
-          "id": "layer-accent-light-5",
-          "role": "accent-light",
+          "id": "layer-surface-mid-5",
+          "role": "surface-mid",
           "paths": 1,
           "color": "#cccccc"
         },
         {
-          "id": "layer-surface-light-6",
-          "role": "surface-light",
+          "id": "layer-surface-dark-6",
+          "role": "surface-dark",
           "paths": 1,
           "color": "#cccccc"
         },
@@ -122,49 +122,55 @@
           "color": "#cccccc"
         },
         {
-          "id": "layer-accent-mid-8",
-          "role": "accent-mid",
-          "paths": 3,
+          "id": "layer-surface-dark-8",
+          "role": "surface-dark",
+          "paths": 1,
           "color": "#cccccc"
         },
         {
           "id": "layer-accent-light-9",
           "role": "accent-light",
           "paths": 1,
-          "color": "#cdbaef"
+          "color": "#cccccc"
         },
         {
-          "id": "layer-accent-deep-10",
-          "role": "accent-deep",
-          "paths": 1,
-          "color": "#886cc1"
-        },
-        {
-          "id": "layer-accent-mid-11",
-          "role": "accent-mid",
-          "paths": 2,
-          "color": "#bba2e8"
-        },
-        {
-          "id": "layer-surface-light-12",
-          "role": "surface-light",
+          "id": "layer-surface-dark-10",
+          "role": "surface-dark",
           "paths": 1,
           "color": "#cccccc"
         },
         {
-          "id": "layer-accent-mid-13",
+          "id": "layer-accent-light-11",
+          "role": "accent-light",
+          "paths": 1,
+          "color": "#d9caf2"
+        },
+        {
+          "id": "layer-accent-mid-12",
           "role": "accent-mid",
-          "paths": 2,
-          "color": "#cac0d7"
+          "paths": 5,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-deep-13",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#8c71c1"
+        },
+        {
+          "id": "layer-accent-mid-14",
+          "role": "accent-mid",
+          "paths": 3,
+          "color": "#cccccc"
         }
       ],
       "metrics": {
-        "mae": 4.06,
-        "maeForeground": 6.1,
-        "ssim": 0.9216,
-        "detailRatio": 1.037,
-        "coverage": 0.997,
-        "iterations": 5,
+        "mae": 5.02,
+        "maeForeground": 7.65,
+        "ssim": 0.888,
+        "detailRatio": 1.162,
+        "coverage": 0.989,
+        "iterations": 2,
         "verdict": "good"
       }
     },
@@ -178,61 +184,133 @@
         "w": 224,
         "h": 232
       },
-      "viewBox": "0 0 720 744",
-      "pathCount": 857,
-      "bytes": 514842,
+      "viewBox": "0 0 960 992",
+      "pathCount": 23,
+      "bytes": 203336,
       "layers": [
         {
-          "id": "layer-surface-light",
-          "role": "surface-light",
-          "paths": 68,
-          "color": "#ececec"
-        },
-        {
-          "id": "layer-surface-dark",
-          "role": "surface-dark",
-          "paths": 60,
-          "color": "#ababab"
-        },
-        {
-          "id": "layer-surface-mid",
+          "id": "layer-surface-mid-0",
           "role": "surface-mid",
-          "paths": 167,
-          "color": "#d6d6d6"
+          "paths": 1,
+          "color": "#dddddd"
         },
         {
-          "id": "layer-surface-highlight",
-          "role": "surface-highlight",
-          "paths": 43,
-          "color": "#f2f2f2"
+          "id": "layer-surface-light-1",
+          "role": "surface-light",
+          "paths": 2,
+          "color": "#cccccc"
         },
         {
-          "id": "layer-accent-light",
+          "id": "layer-surface-mid-2",
+          "role": "surface-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-dark-3",
+          "role": "surface-dark",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-mid-4",
+          "role": "surface-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-light-5",
           "role": "accent-light",
-          "paths": 162,
-          "color": "#f1ddfd"
+          "paths": 1,
+          "color": "#cccccc"
         },
         {
-          "id": "layer-accent-mid",
+          "id": "layer-accent-mid-6",
           "role": "accent-mid",
-          "paths": 239,
-          "color": "#a497b8"
+          "paths": 1,
+          "color": "#ad8bef"
         },
         {
-          "id": "layer-accent-deep",
+          "id": "layer-surface-dark-7",
+          "role": "surface-dark",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-light-8",
+          "role": "accent-light",
+          "paths": 1,
+          "color": "#d6c3f4"
+        },
+        {
+          "id": "layer-accent-mid-9",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-light-10",
+          "role": "accent-light",
+          "paths": 1,
+          "color": "#e4d6f5"
+        },
+        {
+          "id": "layer-accent-mid-11",
+          "role": "accent-mid",
+          "paths": 2,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-light-12",
+          "role": "accent-light",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-deep-13",
           "role": "accent-deep",
-          "paths": 118,
-          "color": "#6e4ca9"
+          "paths": 1,
+          "color": "#8568bf"
+        },
+        {
+          "id": "layer-accent-mid-14",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#8563d1"
+        },
+        {
+          "id": "layer-accent-deep-15",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#6c4ead"
+        },
+        {
+          "id": "layer-accent-mid-16",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-deep-17",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#6a5697"
+        },
+        {
+          "id": "layer-accent-mid-18",
+          "role": "accent-mid",
+          "paths": 3,
+          "color": "#9980c6"
         }
       ],
       "metrics": {
-        "mae": 3.53,
-        "maeForeground": 6.21,
-        "ssim": 0.9551,
-        "detailRatio": 0.784,
-        "coverage": 0.993,
-        "iterations": 5,
-        "verdict": "excellent"
+        "mae": 4.16,
+        "maeForeground": 7.35,
+        "ssim": 0.9066,
+        "detailRatio": 0.889,
+        "coverage": 0.998,
+        "iterations": 1,
+        "verdict": "good"
       }
     },
     {
@@ -245,66 +323,84 @@
         "w": 216,
         "h": 232
       },
-      "viewBox": "0 0 696 744",
-      "pathCount": 1019,
-      "bytes": 652697,
+      "viewBox": "0 0 928 992",
+      "pathCount": 23,
+      "bytes": 218104,
       "layers": [
         {
-          "id": "layer-surface-mid",
+          "id": "layer-surface-mid-0",
           "role": "surface-mid",
-          "paths": 184,
-          "color": "#d1d1d1"
+          "paths": 4,
+          "color": "#cccccc"
         },
         {
-          "id": "layer-surface-deep",
-          "role": "surface-deep",
-          "paths": 103,
-          "color": "#7c7c7c"
-        },
-        {
-          "id": "layer-surface-dark",
+          "id": "layer-surface-dark-1",
           "role": "surface-dark",
-          "paths": 181,
-          "color": "#a1a1a1"
+          "paths": 2,
+          "color": "#cccccc"
         },
         {
-          "id": "layer-surface-highlight",
+          "id": "layer-surface-highlight-2",
           "role": "surface-highlight",
-          "paths": 44,
-          "color": "#f4f4f4"
+          "paths": 1,
+          "color": "#cccccc"
         },
         {
-          "id": "layer-accent-deep",
+          "id": "layer-surface-deep-3",
+          "role": "surface-deep",
+          "paths": 2,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-deep-4",
           "role": "accent-deep",
-          "paths": 213,
-          "color": "#7956bc"
+          "paths": 2,
+          "color": "#cccccc"
         },
         {
-          "id": "layer-surface-light",
-          "role": "surface-light",
-          "paths": 58,
-          "color": "#dadada"
-        },
-        {
-          "id": "layer-accent-mid",
-          "role": "accent-mid",
-          "paths": 179,
-          "color": "#8763d1"
-        },
-        {
-          "id": "layer-accent-light",
+          "id": "layer-accent-light-5",
           "role": "accent-light",
-          "paths": 57,
-          "color": "#d8c4eb"
+          "paths": 1,
+          "color": "#dcceed"
+        },
+        {
+          "id": "layer-accent-mid-6",
+          "role": "accent-mid",
+          "paths": 3,
+          "color": "#9672de"
+        },
+        {
+          "id": "layer-accent-deep-7",
+          "role": "accent-deep",
+          "paths": 3,
+          "color": "#6442a4"
+        },
+        {
+          "id": "layer-accent-mid-8",
+          "role": "accent-mid",
+          "paths": 2,
+          "color": "#caaff0"
+        },
+        {
+          "id": "layer-surface-dark-9",
+          "role": "surface-dark",
+          "paths": 1,
+          "color": "#868094"
+        },
+        {
+          "id": "layer-accent-deep-10",
+          "role": "accent-deep",
+          "paths": 2,
+          "color": "#3e2c62"
         }
       ],
       "metrics": {
-        "mae": 6.16,
-        "maeForeground": 8.92,
-        "ssim": 0.8964,
-        "detailRatio": 1.006,
+        "mae": 5.7,
+        "maeForeground": 8.09,
+        "ssim": 0.8793,
+        "detailRatio": 0.908,
         "coverage": 0.996,
-        "iterations": 5,
+        "iterations": 2,
         "verdict": "good"
       }
     },
@@ -319,8 +415,8 @@
         "h": 224
       },
       "viewBox": "0 0 960 960",
-      "pathCount": 21,
-      "bytes": 208771,
+      "pathCount": 23,
+      "bytes": 230600,
       "layers": [
         {
           "id": "layer-surface-mid-0",
@@ -341,26 +437,26 @@
           "color": "#cccccc"
         },
         {
-          "id": "layer-surface-dark-3",
-          "role": "surface-dark",
-          "paths": 2,
-          "color": "#cccccc"
-        },
-        {
-          "id": "layer-surface-light-4",
+          "id": "layer-surface-light-3",
           "role": "surface-light",
           "paths": 1,
           "color": "#cccccc"
         },
         {
-          "id": "layer-accent-mid-5",
-          "role": "accent-mid",
-          "paths": 1,
-          "color": "#bab3c8"
+          "id": "layer-surface-dark-4",
+          "role": "surface-dark",
+          "paths": 2,
+          "color": "#a2a2a2"
         },
         {
-          "id": "layer-accent-deep-6",
-          "role": "accent-deep",
+          "id": "layer-surface-light-5",
+          "role": "surface-light",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-mid-6",
+          "role": "surface-mid",
           "paths": 1,
           "color": "#cccccc"
         },
@@ -368,64 +464,70 @@
           "id": "layer-accent-mid-7",
           "role": "accent-mid",
           "paths": 1,
-          "color": "#afa1c9"
+          "color": "#cccccc"
         },
         {
-          "id": "layer-accent-deep-8",
+          "id": "layer-surface-deep-8",
+          "role": "surface-deep",
+          "paths": 1,
+          "color": "#505050"
+        },
+        {
+          "id": "layer-accent-mid-9",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#b29cd9"
+        },
+        {
+          "id": "layer-accent-deep-10",
           "role": "accent-deep",
           "paths": 1,
-          "color": "#5d4391"
+          "color": "#cccccc"
         },
         {
-          "id": "layer-surface-deep-9",
-          "role": "surface-deep",
-          "paths": 1,
-          "color": "#545454"
-        },
-        {
-          "id": "layer-accent-light-10",
+          "id": "layer-accent-light-11",
           "role": "accent-light",
           "paths": 1,
-          "color": "#dbc7f2"
+          "color": "#ddcaf1"
         },
         {
-          "id": "layer-accent-mid-11",
-          "role": "accent-mid",
-          "paths": 2,
-          "color": "#a28dca"
+          "id": "layer-accent-deep-12",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#62459c"
         },
         {
-          "id": "layer-surface-deep-12",
+          "id": "layer-surface-deep-13",
           "role": "surface-deep",
           "paths": 1,
-          "color": "#212121"
-        },
-        {
-          "id": "layer-accent-mid-13",
-          "role": "accent-mid",
-          "paths": 2,
-          "color": "#926cdf"
+          "color": "#1f1f1f"
         },
         {
           "id": "layer-accent-deep-14",
           "role": "accent-deep",
           "paths": 1,
-          "color": "#7966a0"
+          "color": "#8d7cb0"
         },
         {
-          "id": "layer-surface-deep-15",
-          "role": "surface-deep",
-          "paths": 1,
-          "color": "#6a6a6a"
+          "id": "layer-accent-mid-15",
+          "role": "accent-mid",
+          "paths": 3,
+          "color": "#9377cd"
+        },
+        {
+          "id": "layer-accent-deep-16",
+          "role": "accent-deep",
+          "paths": 2,
+          "color": "#785faa"
         }
       ],
       "metrics": {
-        "mae": 4.99,
-        "maeForeground": 7.07,
-        "ssim": 0.9054,
-        "detailRatio": 0.847,
-        "coverage": 0.988,
-        "iterations": 5,
+        "mae": 5.28,
+        "maeForeground": 7.53,
+        "ssim": 0.8935,
+        "detailRatio": 0.831,
+        "coverage": 0.986,
+        "iterations": 2,
         "verdict": "good"
       }
     },
@@ -440,14 +542,456 @@
         "h": 232
       },
       "viewBox": "0 0 832 992",
-      "pathCount": 21,
-      "bytes": 213578,
+      "pathCount": 23,
+      "bytes": 241575,
       "layers": [
         {
           "id": "layer-surface-mid-0",
           "role": "surface-mid",
           "paths": 3,
           "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-light-1",
+          "role": "surface-light",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-dark-2",
+          "role": "surface-dark",
+          "paths": 2,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-highlight-3",
+          "role": "surface-highlight",
+          "paths": 2,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-dark-4",
+          "role": "surface-dark",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-light-5",
+          "role": "accent-light",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-mid-6",
+          "role": "surface-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-mid-7",
+          "role": "accent-mid",
+          "paths": 3,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-light-8",
+          "role": "accent-light",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-mid-9",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#987cce"
+        },
+        {
+          "id": "layer-accent-light-10",
+          "role": "accent-light",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-mid-11",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-mid-12",
+          "role": "surface-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-mid-13",
+          "role": "accent-mid",
+          "paths": 3,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-deep-14",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#775baf"
+        }
+      ],
+      "metrics": {
+        "mae": 3.45,
+        "maeForeground": 5.4,
+        "ssim": 0.9061,
+        "detailRatio": 0.853,
+        "coverage": 0.993,
+        "iterations": 1,
+        "verdict": "excellent"
+      }
+    },
+    {
+      "index": 6,
+      "name": "key",
+      "file": "svg/6-key.svg",
+      "bbox": {
+        "x": 442,
+        "y": 424,
+        "w": 182,
+        "h": 232
+      },
+      "viewBox": "0 0 792 992",
+      "pathCount": 23,
+      "bytes": 243271,
+      "layers": [
+        {
+          "id": "layer-surface-mid-0",
+          "role": "surface-mid",
+          "paths": 2,
+          "color": "#c5c5c6"
+        },
+        {
+          "id": "layer-surface-highlight-1",
+          "role": "surface-highlight",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-mid-2",
+          "role": "surface-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-dark-3",
+          "role": "surface-dark",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-light-4",
+          "role": "surface-light",
+          "paths": 1,
+          "color": "#dcdcdc"
+        },
+        {
+          "id": "layer-surface-dark-5",
+          "role": "surface-dark",
+          "paths": 3,
+          "color": "#868686"
+        },
+        {
+          "id": "layer-surface-deep-6",
+          "role": "surface-deep",
+          "paths": 1,
+          "color": "#666666"
+        },
+        {
+          "id": "layer-surface-mid-7",
+          "role": "surface-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-mid-8",
+          "role": "accent-mid",
+          "paths": 12,
+          "color": "#cccccc"
+        }
+      ],
+      "metrics": {
+        "mae": 4.6,
+        "maeForeground": 12.98,
+        "ssim": 0.8957,
+        "detailRatio": 0.672,
+        "coverage": 0.991,
+        "iterations": 2,
+        "verdict": "good"
+      }
+    },
+    {
+      "index": 7,
+      "name": "banknotes",
+      "file": "svg/7-banknotes.svg",
+      "bbox": {
+        "x": 760,
+        "y": 432,
+        "w": 232,
+        "h": 216
+      },
+      "viewBox": "0 0 992 928",
+      "pathCount": 23,
+      "bytes": 260101,
+      "layers": [
+        {
+          "id": "layer-surface-mid-0",
+          "role": "surface-mid",
+          "paths": 1,
+          "color": "#a4a4a4"
+        },
+        {
+          "id": "layer-surface-dark-1",
+          "role": "surface-dark",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-mid-2",
+          "role": "surface-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-highlight-3",
+          "role": "surface-highlight",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-dark-4",
+          "role": "surface-dark",
+          "paths": 2,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-light-5",
+          "role": "surface-light",
+          "paths": 1,
+          "color": "#dadada"
+        },
+        {
+          "id": "layer-accent-light-6",
+          "role": "accent-light",
+          "paths": 2,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-mid-7",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-light-8",
+          "role": "accent-light",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-deep-9",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-dark-10",
+          "role": "surface-dark",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-light-11",
+          "role": "accent-light",
+          "paths": 1,
+          "color": "#dfd2f1"
+        },
+        {
+          "id": "layer-accent-deep-12",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#815eca"
+        },
+        {
+          "id": "layer-surface-dark-13",
+          "role": "surface-dark",
+          "paths": 2,
+          "color": "#828282"
+        },
+        {
+          "id": "layer-accent-deep-14",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#584288"
+        },
+        {
+          "id": "layer-accent-mid-15",
+          "role": "accent-mid",
+          "paths": 3,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-deep-16",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#6e618a"
+        },
+        {
+          "id": "layer-surface-dark-17",
+          "role": "surface-dark",
+          "paths": 1,
+          "color": "#7f7592"
+        }
+      ],
+      "metrics": {
+        "mae": 4.42,
+        "maeForeground": 8.03,
+        "ssim": 0.9035,
+        "detailRatio": 0.692,
+        "coverage": 0.986,
+        "iterations": 1,
+        "verdict": "good"
+      }
+    },
+    {
+      "index": 8,
+      "name": "credit-card",
+      "file": "svg/8-credit-card.svg",
+      "bbox": {
+        "x": 1104,
+        "y": 464,
+        "w": 232,
+        "h": 152
+      },
+      "viewBox": "0 0 992 672",
+      "pathCount": 23,
+      "bytes": 141322,
+      "layers": [
+        {
+          "id": "layer-surface-mid-0",
+          "role": "surface-mid",
+          "paths": 3,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-dark-1",
+          "role": "surface-dark",
+          "paths": 2,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-highlight-2",
+          "role": "surface-highlight",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-deep-3",
+          "role": "surface-deep",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-dark-4",
+          "role": "surface-dark",
+          "paths": 2,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-mid-5",
+          "role": "surface-mid",
+          "paths": 1,
+          "color": "#d4d4d4"
+        },
+        {
+          "id": "layer-accent-deep-6",
+          "role": "accent-deep",
+          "paths": 4,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-mid-7",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-deep-8",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#7d64b0"
+        },
+        {
+          "id": "layer-accent-mid-9",
+          "role": "accent-mid",
+          "paths": 2,
+          "color": "#a292c3"
+        },
+        {
+          "id": "layer-surface-deep-10",
+          "role": "surface-deep",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-deep-11",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#8673ae"
+        },
+        {
+          "id": "layer-accent-mid-12",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-deep-13",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#736690"
+        },
+        {
+          "id": "layer-accent-mid-14",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#a386d6"
+        }
+      ],
+      "metrics": {
+        "mae": 3.79,
+        "maeForeground": 4.89,
+        "ssim": 0.905,
+        "detailRatio": 0.813,
+        "coverage": 0.999,
+        "iterations": 1,
+        "verdict": "excellent"
+      }
+    },
+    {
+      "index": 9,
+      "name": "padlock-dial",
+      "file": "svg/9-padlock-dial.svg",
+      "bbox": {
+        "x": 112,
+        "y": 752,
+        "w": 160,
+        "h": 240
+      },
+      "viewBox": "0 0 704 1024",
+      "pathCount": 23,
+      "bytes": 223555,
+      "layers": [
+        {
+          "id": "layer-surface-mid-0",
+          "role": "surface-mid",
+          "paths": 2,
+          "color": "#c5c4c4"
         },
         {
           "id": "layer-surface-highlight-1",
@@ -468,353 +1012,91 @@
           "color": "#cccccc"
         },
         {
-          "id": "layer-surface-dark-4",
+          "id": "layer-surface-highlight-4",
+          "role": "surface-highlight",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-dark-5",
           "role": "surface-dark",
           "paths": 2,
           "color": "#cccccc"
         },
         {
-          "id": "layer-accent-light-5",
+          "id": "layer-accent-light-6",
           "role": "accent-light",
           "paths": 1,
           "color": "#cccccc"
         },
         {
-          "id": "layer-accent-mid-6",
-          "role": "accent-mid",
+          "id": "layer-surface-highlight-7",
+          "role": "surface-highlight",
           "paths": 1,
           "color": "#cccccc"
         },
         {
-          "id": "layer-accent-light-7",
+          "id": "layer-accent-light-8",
           "role": "accent-light",
           "paths": 1,
-          "color": "#cccccc"
+          "color": "#e1d1f7"
         },
         {
-          "id": "layer-accent-mid-8",
-          "role": "accent-mid",
-          "paths": 2,
-          "color": "#cccccc"
-        },
-        {
-          "id": "layer-accent-light-9",
-          "role": "accent-light",
+          "id": "layer-surface-deep-9",
+          "role": "surface-deep",
           "paths": 1,
-          "color": "#cccccc"
+          "color": "#717171"
         },
         {
           "id": "layer-accent-mid-10",
           "role": "accent-mid",
-          "paths": 5,
-          "color": "#cccccc"
+          "paths": 2,
+          "color": "#937cc9"
         },
         {
           "id": "layer-accent-deep-11",
           "role": "accent-deep",
+          "paths": 1,
+          "color": "#8567c6"
+        },
+        {
+          "id": "layer-accent-mid-12",
+          "role": "accent-mid",
           "paths": 2,
-          "color": "#7b5eb6"
-        }
-      ],
-      "metrics": {
-        "mae": 3.39,
-        "maeForeground": 5.22,
-        "ssim": 0.9076,
-        "detailRatio": 0.871,
-        "coverage": 0.998,
-        "iterations": 5,
-        "verdict": "excellent"
-      }
-    },
-    {
-      "index": 6,
-      "name": "key",
-      "file": "svg/6-key.svg",
-      "bbox": {
-        "x": 442,
-        "y": 424,
-        "w": 182,
-        "h": 232
-      },
-      "viewBox": "0 0 594 744",
-      "pathCount": 912,
-      "bytes": 518935,
-      "layers": [
-        {
-          "id": "layer-surface-mid",
-          "role": "surface-mid",
-          "paths": 203,
-          "color": "#c7c7c7"
+          "color": "#b39ce1"
         },
         {
-          "id": "layer-surface-dark",
-          "role": "surface-dark",
-          "paths": 177,
-          "color": "#828282"
-        },
-        {
-          "id": "layer-surface-highlight",
-          "role": "surface-highlight",
-          "paths": 82,
-          "color": "#f2f2f2"
-        },
-        {
-          "id": "layer-surface-light",
-          "role": "surface-light",
-          "paths": 82,
-          "color": "#dedede"
-        },
-        {
-          "id": "layer-accent-mid",
-          "role": "accent-mid",
-          "paths": 255,
-          "color": "#ac91d7"
-        },
-        {
-          "id": "layer-surface-deep",
-          "role": "surface-deep",
-          "paths": 71,
-          "color": "#6f6f6f"
-        },
-        {
-          "id": "layer-accent-deep",
-          "role": "accent-deep",
-          "paths": 39,
-          "color": "#7c63b6"
-        },
-        {
-          "id": "layer-accent-light",
+          "id": "layer-accent-light-13",
           "role": "accent-light",
-          "paths": 3,
-          "color": "#d1c3e3"
-        }
-      ],
-      "metrics": {
-        "mae": 3.34,
-        "maeForeground": 9.45,
-        "ssim": 0.9422,
-        "detailRatio": 0.779,
-        "coverage": 0.989,
-        "iterations": 5,
-        "verdict": "excellent"
-      }
-    },
-    {
-      "index": 7,
-      "name": "banknotes",
-      "file": "svg/7-banknotes.svg",
-      "bbox": {
-        "x": 760,
-        "y": 432,
-        "w": 232,
-        "h": 216
-      },
-      "viewBox": "0 0 744 696",
-      "pathCount": 1083,
-      "bytes": 632479,
-      "layers": [
-        {
-          "id": "layer-surface-dark",
-          "role": "surface-dark",
-          "paths": 359,
-          "color": "#a5a5a5"
+          "paths": 1,
+          "color": "#cdb9f0"
         },
         {
-          "id": "layer-accent-light",
-          "role": "accent-light",
-          "paths": 80,
-          "color": "#d1bafd"
-        },
-        {
-          "id": "layer-accent-deep",
+          "id": "layer-accent-deep-14",
           "role": "accent-deep",
-          "paths": 94,
-          "color": "#7857bc"
+          "paths": 2,
+          "color": "#cccccc"
         },
         {
-          "id": "layer-surface-mid",
-          "role": "surface-mid",
-          "paths": 225,
-          "color": "#c2c2c2"
-        },
-        {
-          "id": "layer-accent-mid",
+          "id": "layer-accent-mid-15",
           "role": "accent-mid",
-          "paths": 80,
-          "color": "#b795fb"
+          "paths": 2,
+          "color": "#9f93b8"
         },
         {
-          "id": "layer-surface-highlight",
-          "role": "surface-highlight",
-          "paths": 95,
-          "color": "#f3f3f3"
-        },
-        {
-          "id": "layer-surface-light",
-          "role": "surface-light",
-          "paths": 134,
-          "color": "#e5e5e5"
-        },
-        {
-          "id": "layer-surface-deep",
-          "role": "surface-deep",
-          "paths": 16,
-          "color": "#7c7c7c"
-        }
-      ],
-      "metrics": {
-        "mae": 3.7,
-        "maeForeground": 7.21,
-        "ssim": 0.936,
-        "detailRatio": 0.877,
-        "coverage": 0.988,
-        "iterations": 5,
-        "verdict": "excellent"
-      }
-    },
-    {
-      "index": 8,
-      "name": "credit-card",
-      "file": "svg/8-credit-card.svg",
-      "bbox": {
-        "x": 1104,
-        "y": 464,
-        "w": 232,
-        "h": 152
-      },
-      "viewBox": "0 0 744 504",
-      "pathCount": 402,
-      "bytes": 261203,
-      "layers": [
-        {
-          "id": "layer-surface-mid",
-          "role": "surface-mid",
-          "paths": 108,
-          "color": "#bfbfbf"
-        },
-        {
-          "id": "layer-surface-dark",
-          "role": "surface-dark",
-          "paths": 92,
-          "color": "#9f9f9f"
-        },
-        {
-          "id": "layer-surface-deep",
-          "role": "surface-deep",
-          "paths": 35,
-          "color": "#747474"
-        },
-        {
-          "id": "layer-surface-highlight",
-          "role": "surface-highlight",
-          "paths": 24,
-          "color": "#f4f4f4"
-        },
-        {
-          "id": "layer-accent-deep",
+          "id": "layer-accent-deep-16",
           "role": "accent-deep",
-          "paths": 85,
-          "color": "#7754bb"
-        },
-        {
-          "id": "layer-accent-mid",
-          "role": "accent-mid",
-          "paths": 33,
-          "color": "#cfc8d6"
-        },
-        {
-          "id": "layer-accent-light",
-          "role": "accent-light",
-          "paths": 4,
-          "color": "#d2c6e1"
-        },
-        {
-          "id": "layer-surface-light",
-          "role": "surface-light",
-          "paths": 21,
-          "color": "#dedede"
+          "paths": 1,
+          "color": "#766a8b"
         }
       ],
       "metrics": {
-        "mae": 3.55,
-        "maeForeground": 4.69,
-        "ssim": 0.9339,
-        "detailRatio": 0.874,
-        "coverage": 0.999,
-        "iterations": 5,
-        "verdict": "excellent"
-      }
-    },
-    {
-      "index": 9,
-      "name": "padlock-dial",
-      "file": "svg/9-padlock-dial.svg",
-      "bbox": {
-        "x": 112,
-        "y": 752,
-        "w": 160,
-        "h": 240
-      },
-      "viewBox": "0 0 528 768",
-      "pathCount": 862,
-      "bytes": 555936,
-      "layers": [
-        {
-          "id": "layer-surface-mid",
-          "role": "surface-mid",
-          "paths": 192,
-          "color": "#c6c6c6"
-        },
-        {
-          "id": "layer-surface-highlight",
-          "role": "surface-highlight",
-          "paths": 82,
-          "color": "#f5f5f5"
-        },
-        {
-          "id": "layer-surface-light",
-          "role": "surface-light",
-          "paths": 74,
-          "color": "#ededed"
-        },
-        {
-          "id": "layer-surface-dark",
-          "role": "surface-dark",
-          "paths": 119,
-          "color": "#a2a2a2"
-        },
-        {
-          "id": "layer-accent-light",
-          "role": "accent-light",
-          "paths": 162,
-          "color": "#fdf9fe"
-        },
-        {
-          "id": "layer-accent-mid",
-          "role": "accent-mid",
-          "paths": 115,
-          "color": "#b4a2df"
-        },
-        {
-          "id": "layer-accent-deep",
-          "role": "accent-deep",
-          "paths": 77,
-          "color": "#8672ba"
-        },
-        {
-          "id": "layer-surface-deep",
-          "role": "surface-deep",
-          "paths": 41,
-          "color": "#797979"
-        }
-      ],
-      "metrics": {
-        "mae": 6.01,
-        "maeForeground": 10.53,
-        "ssim": 0.9077,
-        "detailRatio": 0.695,
-        "coverage": 0.988,
-        "iterations": 5,
+        "mae": 5.92,
+        "maeForeground": 10.79,
+        "ssim": 0.8828,
+        "detailRatio": 0.603,
+        "coverage": 0.993,
+        "iterations": 2,
         "verdict": "good"
       }
     },
@@ -829,14 +1111,153 @@
         "h": 241
       },
       "viewBox": "0 0 992 1028",
-      "pathCount": 21,
-      "bytes": 150213,
+      "pathCount": 23,
+      "bytes": 148402,
       "layers": [
         {
           "id": "layer-surface-mid-0",
           "role": "surface-mid",
           "paths": 1,
           "color": "#d9d9d9"
+        },
+        {
+          "id": "layer-surface-light-1",
+          "role": "surface-light",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-highlight-2",
+          "role": "surface-highlight",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-mid-3",
+          "role": "surface-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-dark-4",
+          "role": "surface-dark",
+          "paths": 2,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-mid-5",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-dark-6",
+          "role": "surface-dark",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-deep-7",
+          "role": "surface-deep",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-mid-8",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-deep-9",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-dark-10",
+          "role": "surface-dark",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-deep-11",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-light-12",
+          "role": "accent-light",
+          "paths": 1,
+          "color": "#ebe4f6"
+        },
+        {
+          "id": "layer-accent-deep-13",
+          "role": "accent-deep",
+          "paths": 3,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-mid-14",
+          "role": "accent-mid",
+          "paths": 2,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-deep-15",
+          "role": "surface-deep",
+          "paths": 1,
+          "color": "#675f74"
+        },
+        {
+          "id": "layer-accent-mid-16",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#8e76c3"
+        },
+        {
+          "id": "layer-accent-light-17",
+          "role": "accent-light",
+          "paths": 1,
+          "color": "#d0c1e9"
+        },
+        {
+          "id": "layer-accent-mid-18",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#ad9dc9"
+        }
+      ],
+      "metrics": {
+        "mae": 4.52,
+        "maeForeground": 7.15,
+        "ssim": 0.9003,
+        "detailRatio": 0.984,
+        "coverage": 0.99,
+        "iterations": 2,
+        "verdict": "good"
+      }
+    },
+    {
+      "index": 11,
+      "name": "bank",
+      "file": "svg/11-bank.svg",
+      "bbox": {
+        "x": 760,
+        "y": 776,
+        "w": 240,
+        "h": 192
+      },
+      "viewBox": "0 0 1024 832",
+      "pathCount": 23,
+      "bytes": 310119,
+      "layers": [
+        {
+          "id": "layer-surface-mid-0",
+          "role": "surface-mid",
+          "paths": 1,
+          "color": "#dcdcdc"
         },
         {
           "id": "layer-surface-light-1",
@@ -857,26 +1278,26 @@
           "color": "#cccccc"
         },
         {
-          "id": "layer-accent-deep-4",
-          "role": "accent-deep",
+          "id": "layer-surface-mid-4",
+          "role": "surface-mid",
           "paths": 1,
           "color": "#cccccc"
         },
         {
-          "id": "layer-surface-light-5",
-          "role": "surface-light",
-          "paths": 1,
-          "color": "#cccccc"
-        },
-        {
-          "id": "layer-surface-dark-6",
+          "id": "layer-surface-dark-5",
           "role": "surface-dark",
           "paths": 1,
           "color": "#cccccc"
         },
         {
-          "id": "layer-accent-mid-7",
-          "role": "accent-mid",
+          "id": "layer-surface-highlight-6",
+          "role": "surface-highlight",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-dark-7",
+          "role": "surface-dark",
           "paths": 1,
           "color": "#cccccc"
         },
@@ -889,139 +1310,54 @@
         {
           "id": "layer-surface-dark-9",
           "role": "surface-dark",
-          "paths": 1,
+          "paths": 2,
           "color": "#cccccc"
         },
         {
-          "id": "layer-surface-deep-10",
-          "role": "surface-deep",
+          "id": "layer-surface-light-10",
+          "role": "surface-light",
           "paths": 1,
-          "color": "#6b6b6b"
+          "color": "#cccccc"
         },
         {
           "id": "layer-surface-dark-11",
           "role": "surface-dark",
-          "paths": 2,
-          "color": "#878787"
-        },
-        {
-          "id": "layer-accent-deep-12",
-          "role": "accent-deep",
-          "paths": 3,
-          "color": "#6f55a5"
-        },
-        {
-          "id": "layer-accent-mid-13",
-          "role": "accent-mid",
           "paths": 1,
-          "color": "#ac8eea"
-        },
-        {
-          "id": "layer-accent-light-14",
-          "role": "accent-light",
-          "paths": 1,
-          "color": "#e4d9f2"
-        },
-        {
-          "id": "layer-surface-deep-15",
-          "role": "surface-deep",
-          "paths": 1,
-          "color": "#6c637c"
-        },
-        {
-          "id": "layer-accent-light-16",
-          "role": "accent-light",
-          "paths": 1,
-          "color": "#c9b3f1"
-        },
-        {
-          "id": "layer-accent-mid-17",
-          "role": "accent-mid",
-          "paths": 1,
-          "color": "#9c8abd"
-        }
-      ],
-      "metrics": {
-        "mae": 4.54,
-        "maeForeground": 7.2,
-        "ssim": 0.9017,
-        "detailRatio": 0.985,
-        "coverage": 0.994,
-        "iterations": 5,
-        "verdict": "good"
-      }
-    },
-    {
-      "index": 11,
-      "name": "bank",
-      "file": "svg/11-bank.svg",
-      "bbox": {
-        "x": 760,
-        "y": 776,
-        "w": 240,
-        "h": 192
-      },
-      "viewBox": "0 0 768 624",
-      "pathCount": 1018,
-      "bytes": 621068,
-      "layers": [
-        {
-          "id": "layer-surface-light",
-          "role": "surface-light",
-          "paths": 137,
-          "color": "#e6e6e6"
-        },
-        {
-          "id": "layer-surface-mid",
-          "role": "surface-mid",
-          "paths": 261,
           "color": "#cccccc"
         },
         {
-          "id": "layer-surface-highlight",
-          "role": "surface-highlight",
-          "paths": 119,
-          "color": "#f4f4f4"
-        },
-        {
-          "id": "layer-surface-dark",
-          "role": "surface-dark",
-          "paths": 356,
-          "color": "#9d9d9d"
-        },
-        {
-          "id": "layer-surface-deep",
+          "id": "layer-surface-deep-12",
           "role": "surface-deep",
-          "paths": 55,
-          "color": "#7d7d7d"
+          "paths": 1,
+          "color": "#cccccc"
         },
         {
-          "id": "layer-accent-light",
+          "id": "layer-accent-light-13",
           "role": "accent-light",
-          "paths": 42,
-          "color": "#dac7fd"
+          "paths": 2,
+          "color": "#d7c3f8"
         },
         {
-          "id": "layer-accent-mid",
+          "id": "layer-accent-mid-14",
           "role": "accent-mid",
-          "paths": 36,
-          "color": "#bfb8cc"
+          "paths": 4,
+          "color": "#c2acee"
         },
         {
-          "id": "layer-accent-deep",
+          "id": "layer-accent-deep-15",
           "role": "accent-deep",
-          "paths": 12,
-          "color": "#8b75bc"
+          "paths": 3,
+          "color": "#8972ba"
         }
       ],
       "metrics": {
-        "mae": 3.36,
-        "maeForeground": 5.88,
-        "ssim": 0.9356,
-        "detailRatio": 0.927,
-        "coverage": 0.989,
-        "iterations": 5,
-        "verdict": "excellent"
+        "mae": 5.48,
+        "maeForeground": 9.66,
+        "ssim": 0.8606,
+        "detailRatio": 1.187,
+        "coverage": 0.993,
+        "iterations": 2,
+        "verdict": "good"
       }
     },
     {
@@ -1035,19 +1371,19 @@
         "h": 240
       },
       "viewBox": "0 0 960 1024",
-      "pathCount": 21,
-      "bytes": 259000,
+      "pathCount": 23,
+      "bytes": 251971,
       "layers": [
         {
           "id": "layer-surface-mid-0",
           "role": "surface-mid",
           "paths": 1,
-          "color": "#dadad9"
+          "color": "#d9d9d9"
         },
         {
           "id": "layer-surface-light-1",
           "role": "surface-light",
-          "paths": 3,
+          "paths": 2,
           "color": "#cccccc"
         },
         {
@@ -1057,91 +1393,97 @@
           "color": "#cccccc"
         },
         {
-          "id": "layer-surface-dark-3",
-          "role": "surface-dark",
-          "paths": 2,
-          "color": "#cccccc"
-        },
-        {
-          "id": "layer-surface-mid-4",
-          "role": "surface-mid",
-          "paths": 1,
-          "color": "#cccccc"
-        },
-        {
-          "id": "layer-surface-highlight-5",
+          "id": "layer-surface-highlight-3",
           "role": "surface-highlight",
           "paths": 1,
           "color": "#cccccc"
         },
         {
-          "id": "layer-accent-light-6",
-          "role": "accent-light",
-          "paths": 1,
-          "color": "#cccccc"
-        },
-        {
-          "id": "layer-accent-mid-7",
-          "role": "accent-mid",
-          "paths": 1,
-          "color": "#cccccc"
-        },
-        {
-          "id": "layer-accent-light-8",
-          "role": "accent-light",
-          "paths": 1,
-          "color": "#cccccc"
-        },
-        {
-          "id": "layer-accent-mid-9",
-          "role": "accent-mid",
+          "id": "layer-surface-dark-4",
+          "role": "surface-dark",
           "paths": 2,
-          "color": "#9a7dd6"
+          "color": "#cccccc"
         },
         {
-          "id": "layer-surface-dark-10",
+          "id": "layer-accent-light-5",
+          "role": "accent-light",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-surface-dark-6",
           "role": "surface-dark",
           "paths": 1,
           "color": "#cccccc"
         },
         {
-          "id": "layer-accent-mid-11",
-          "role": "accent-mid",
-          "paths": 1,
-          "color": "#c0a6f0"
-        },
-        {
-          "id": "layer-accent-light-12",
-          "role": "accent-light",
-          "paths": 1,
-          "color": "#d6c7ee"
-        },
-        {
-          "id": "layer-accent-mid-13",
-          "role": "accent-mid",
-          "paths": 2,
-          "color": "#afa2ca"
-        },
-        {
-          "id": "layer-accent-deep-14",
-          "role": "accent-deep",
-          "paths": 1,
-          "color": "#7d5cc0"
-        },
-        {
-          "id": "layer-accent-light-15",
+          "id": "layer-accent-light-7",
           "role": "accent-light",
           "paths": 1,
           "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-mid-8",
+          "role": "accent-mid",
+          "paths": 1,
+          "color": "#9a7dd5"
+        },
+        {
+          "id": "layer-accent-light-9",
+          "role": "accent-light",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-mid-10",
+          "role": "accent-mid",
+          "paths": 2,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-light-11",
+          "role": "accent-light",
+          "paths": 2,
+          "color": "#d9c7f4"
+        },
+        {
+          "id": "layer-accent-deep-12",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#815fc3"
+        },
+        {
+          "id": "layer-accent-light-13",
+          "role": "accent-light",
+          "paths": 1,
+          "color": "#cccccc"
+        },
+        {
+          "id": "layer-accent-mid-14",
+          "role": "accent-mid",
+          "paths": 2,
+          "color": "#b0a1ce"
+        },
+        {
+          "id": "layer-accent-deep-15",
+          "role": "accent-deep",
+          "paths": 1,
+          "color": "#8974b6"
+        },
+        {
+          "id": "layer-accent-mid-16",
+          "role": "accent-mid",
+          "paths": 2,
+          "color": "#ac96d8"
         }
       ],
       "metrics": {
-        "mae": 3.56,
-        "maeForeground": 5.49,
-        "ssim": 0.9159,
-        "detailRatio": 1.025,
-        "coverage": 0.996,
-        "iterations": 5,
+        "mae": 3.74,
+        "maeForeground": 5.77,
+        "ssim": 0.9129,
+        "detailRatio": 1.016,
+        "coverage": 0.979,
+        "iterations": 2,
         "verdict": "excellent"
       }
     }
