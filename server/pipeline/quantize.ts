@@ -138,6 +138,43 @@ function labToSrgb(L: number, A: number, B: number): [number, number, number] {
   return [r, g, b];
 }
 
+/**
+ * 3×3 per-channel median on an RGBA buffer. Allocation-free (a reused 9-slot
+ * scratch with an insertion sort) because this runs once per pixel.
+ */
+function median3(rgba: Uint8Array | Buffer, width: number, height: number): Buffer {
+  const out = Buffer.alloc(width * height * 4);
+  const scratch = new Uint8Array(9);
+  for (let y = 0; y < height; y += 1) {
+    const y0 = Math.max(0, y - 1);
+    const y1 = Math.min(height - 1, y + 1);
+    for (let x = 0; x < width; x += 1) {
+      const x0 = Math.max(0, x - 1);
+      const x1 = Math.min(width - 1, x + 1);
+      const di = (y * width + x) * 4;
+      for (let c = 0; c < 3; c += 1) {
+        let n = 0;
+        for (let ny = y0; ny <= y1; ny += 1) {
+          const row = ny * width;
+          for (let nx = x0; nx <= x1; nx += 1) scratch[n++] = rgba[(row + nx) * 4 + c];
+        }
+        for (let i = 1; i < n; i += 1) {
+          const value = scratch[i];
+          let j = i - 1;
+          while (j >= 0 && scratch[j] > value) {
+            scratch[j + 1] = scratch[j];
+            j -= 1;
+          }
+          scratch[j + 1] = value;
+        }
+        out[di + c] = scratch[n >> 1];
+      }
+      out[di + 3] = rgba[di + 3];
+    }
+  }
+  return out;
+}
+
 /* ----------------------------------------------------------------- regions */
 
 export interface RegionBox {
@@ -465,6 +502,28 @@ function chainSegments(segments: [number, number, number, number][]): Point[][] 
 
 /* -------------------------------------------------------- path conversion */
 
+/**
+ * Circular binomial smoothing of a closed contour. Marching-squares outlines
+ * follow the pixel grid, so a couple of passes are what turns the staircase
+ * into a curve a designer can reshape.
+ */
+function smoothLoop(loop: Point[], passes: number): Point[] {
+  let pts = loop;
+  for (let pass = 0; pass < passes; pass += 1) {
+    const n = pts.length;
+    if (n < 5) return pts;
+    const out: Point[] = new Array(n);
+    for (let i = 0; i < n; i += 1) {
+      const a = pts[(i - 1 + n) % n];
+      const b = pts[i];
+      const c = pts[(i + 1) % n];
+      out[i] = [0.25 * a[0] + 0.5 * b[0] + 0.25 * c[0], 0.25 * a[1] + 0.5 * b[1] + 0.25 * c[1]];
+    }
+    pts = out;
+  }
+  return pts;
+}
+
 function rdp(points: Point[], epsilon: number): Point[] {
   if (points.length < 3) return points;
   const keep = new Uint8Array(points.length);
@@ -533,7 +592,8 @@ export function regionToPath(
   const field = coverageField(mask, width, height, smoothRadius);
   const loops = contourField(field, width, height, bbox);
   const parts: string[] = [];
-  for (const loop of loops) {
+  for (const rawLoop of loops) {
+    const loop = smoothLoop(rawLoop, 3);
     const simplified = rdp(loop, epsilon);
     if (simplified.length < 3) continue;
     parts.push(loopToPath(simplified, precision));
@@ -554,14 +614,22 @@ export interface GradientFit {
   residual: number;
 }
 
+/** A colour raster (RGBA) that a mask can be fitted against. */
+export interface ColorField {
+  rgba: Uint8Array | Buffer;
+  width: number;
+  height: number;
+}
+
 /** Fit a linear ramp to a region; falls back to the mean colour when flat. */
 export function fitGradient(
   mask: Uint8Array,
-  seg: SegmentedObject,
-  width: number,
-  height: number,
+  field: ColorField,
   bbox?: RegionBox,
+  scale = 1,
 ): GradientFit {
+  const width = field.width;
+  const height = field.height;
   const bx0 = bbox ? Math.max(0, bbox.x - 1) : 0;
   const by0 = bbox ? Math.max(0, bbox.y - 1) : 0;
   const bx1 = bbox ? Math.min(width - 1, bbox.x + bbox.w) : width - 1;
@@ -576,9 +644,9 @@ export function fitGradient(
     for (let x = bx0; x <= bx1; x += 1) {
       const i = y * width + x;
       if (!mask[i]) continue;
-      sr += seg.rgba[i * 4];
-      sg += seg.rgba[i * 4 + 1];
-      sb += seg.rgba[i * 4 + 2];
+      sr += field.rgba[i * 4];
+      sg += field.rgba[i * 4 + 1];
+      sb += field.rgba[i * 4 + 2];
       sx += x;
       sy += y;
       n += 1;
@@ -602,7 +670,7 @@ export function fitGradient(
       if (!mask[i]) continue;
       const dx = x - meanX;
       const dy = y - meanY;
-      const lum = 0.299 * seg.rgba[i * 4] + 0.587 * seg.rgba[i * 4 + 1] + 0.114 * seg.rgba[i * 4 + 2];
+      const lum = 0.299 * field.rgba[i * 4] + 0.587 * field.rgba[i * 4 + 1] + 0.114 * field.rgba[i * 4 + 2];
       sxx += dx * dx;
       syy += dy * dy;
       sxy += dx * dy;
@@ -649,8 +717,8 @@ export function fitGradient(
         if (!mask[i]) continue;
         const t = (x - meanX) * dirX + (y - meanY) * dirY;
         stt += t * t;
-        stv += t * seg.rgba[i * 4 + channel];
-        sv += seg.rgba[i * 4 + channel];
+        stv += t * field.rgba[i * 4 + channel];
+        sv += field.rgba[i * 4 + channel];
       }
     }
     // t is centred on the region, so the mean value is a and the slope is b.
@@ -669,17 +737,17 @@ export function fitGradient(
       const i = y * width + x;
       if (!mask[i]) continue;
       const t = (x - meanX) * dirX + (y - meanY) * dirY;
-      residual += Math.abs(ar + br * t - seg.rgba[i * 4]) + Math.abs(ag + bg * t - seg.rgba[i * 4 + 1]) + Math.abs(ab + bb * t - seg.rgba[i * 4 + 2]);
+      residual += Math.abs(ar + br * t - field.rgba[i * 4]) + Math.abs(ag + bg * t - field.rgba[i * 4 + 1]) + Math.abs(ab + bb * t - field.rgba[i * 4 + 2]);
     }
   }
   residual = residual / (n * 3);
   const start = colorAt(minT);
   const mid = colorAt((minT + maxT) / 2);
   const end = colorAt(maxT);
-  const x1 = meanX + dirX * minT;
-  const y1 = meanY + dirY * minT;
-  const x2 = meanX + dirX * maxT;
-  const y2 = meanY + dirY * maxT;
+  const x1 = (meanX + dirX * minT) * scale;
+  const y1 = (meanY + dirY * minT) * scale;
+  const x2 = (meanX + dirX * maxT) * scale;
+  const y2 = (meanY + dirY * maxT) * scale;
   return {
     kind: 'linear',
     color: toHex(mr, mg, mb),
@@ -717,6 +785,8 @@ export interface QuantizeOptions {
   smoothPasses: number;
   /** Blur radius used to extract sub-pixel region outlines. */
   contourSmooth: number;
+  /** Median-filter the source before quantising (cleaner regions on noisy art). */
+  preSmooth: boolean;
 }
 
 export function vectorizeQuantized(
@@ -729,8 +799,11 @@ export function vectorizeQuantized(
   minify: boolean,
 ): QuantizedResult {
   const { width, height } = seg;
-  const palette = buildPalette(seg, options.colors);
-  const labels = assignLabels(seg, palette);
+  // A light median filter on the source stops JPEG noise and single-pixel
+  // dithering from carving the flat regions into ragged islands.
+  const working: SegmentedObject = options.preSmooth ? { ...seg, rgba: median3(seg.rgba, width, height) } : seg;
+  const palette = buildPalette(working, options.colors);
+  const labels = assignLabels(working, palette);
   if (options.smoothPasses > 0) smoothLabels(labels, width, height, options.smoothPasses);
   dropSmallRegions(labels, width, height, options.minRegionArea);
 
@@ -813,7 +886,7 @@ export function vectorizeQuantized(
     const bbox = bboxes.get(label);
     const { d } = regionToPath(mask, width, height, options.epsilon, options.precision, bbox, options.contourSmooth);
     if (!d) continue;
-    const fit = fitGradient(mask, seg, width, height, bbox);
+    const fit = fitGradient(mask, working, bbox);
     let fill = fit.color;
     const useGradient =
       fit.kind === 'linear' && area >= options.gradientMinArea && fit.residual < 9 && fit.stops.length === 3;

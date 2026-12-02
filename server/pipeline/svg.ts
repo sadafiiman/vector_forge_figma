@@ -18,6 +18,8 @@ export interface ParsedPath {
   fill: string;
   /** Attributes other than fill/d, preserved verbatim. */
   extra: string;
+  /** Optional `<linearGradient>` definition when `fill` is a `url(#…)`. */
+  gradient?: string;
 }
 
 export function parseHexToRgb(input: string): [number, number, number] | null {
@@ -158,6 +160,8 @@ export function assembleSvg(input: AssembleInput): AssembleResult {
 
   const layers: LayerInfo[] = [];
   const body: string[] = [];
+  const defs: string[] = [];
+  const seenDefs = new Set<string>();
   for (const role of firstSeen) {
     const items = byRole.get(role)!;
     const id = `layer-${role}`;
@@ -167,6 +171,10 @@ export function assembleSvg(input: AssembleInput): AssembleResult {
       const pathId = `${slug}-${role}-${String(i + 1).padStart(4, '0')}`;
       const extra = p.extra ? ` ${p.extra}` : '';
       inner.push(`<path id="${pathId}" d="${p.d}" fill="${p.fill}"${extra}/>`);
+      if (p.gradient && !seenDefs.has(p.gradient)) {
+        seenDefs.add(p.gradient);
+        defs.push(p.gradient);
+      }
       const key = p.fill.toLowerCase();
       colors.set(key, (colors.get(key) ?? 0) + 1);
     });
@@ -175,7 +183,6 @@ export function assembleSvg(input: AssembleInput): AssembleResult {
     body.push(`<g id="${id}" data-role="${role}">\n${inner.join('\n')}\n</g>`);
   }
 
-  const defs: string[] = [];
   let lightingMarkup = '';
   if (lighting && lighting.strength > 0 && lighting.silhouette) {
     const s = Math.max(0, Math.min(1, lighting.strength));

@@ -176,12 +176,14 @@ async function processObject(
             minRegionArea: 48,
             smoothPasses: 3,
             contourSmooth: qSettings.contourSmooth,
+            preSmooth: true,
           },
           qSettings.optimize,
         ),
       );
       if (!best || scoreOf(attempt.metrics) < scoreOf(best.metrics)) best = attempt;
-      if (best.metrics.mae < 3.0 && best.metrics.ssim > 0.94) break;
+      // One refined pass is enough for the region engine; a second rarely wins.
+      if (best.metrics.mae < 6 && best.metrics.ssim > 0.9) break;
     }
   }
 
