@@ -99,14 +99,14 @@ describe('segmentation and reconstruction', () => {
     const crop = paddedBox(component, DEFAULT_DETECTION.padding, image.width, image.height);
     const seg = await segmentObject(image, detection.background, crop, DEFAULT_SEGMENT, maskCropFrom(detection.mask, image.width, image.height, crop));
 
-    const contour = vectorizeObject(seg, DEFAULT_VECTOR, 'test', 'Test', seg.sourceWidth, seg.sourceHeight);
+    const contour = await vectorizeObject(seg, DEFAULT_VECTOR, 'test', 'Test', seg.sourceWidth, seg.sourceHeight);
     const quantized = vectorizeQuantized(
       seg,
       'test',
       'Test',
       seg.sourceWidth,
       seg.sourceHeight,
-      { colors: 16, epsilon: 1.2, precision: 2, gradientMinArea: 400, minRegionArea: 40, smoothPasses: 3, contourSmooth: 2 },
+      { colors: 16, epsilon: 1.2, precision: 2, gradientMinArea: 400, minRegionArea: 40, smoothPasses: 3, preSmooth: true, contourSmooth: 2 },
       true,
     );
 
@@ -129,7 +129,7 @@ describe('segmentation and reconstruction', () => {
       const plate = { r: 246, g: 246, b: 246 };
 
       const candidates: { svg: string }[] = [];
-      candidates.push(vectorizeObject(seg, DEFAULT_VECTOR, 'x', 'X', seg.sourceWidth, seg.sourceHeight));
+      candidates.push(await vectorizeObject(seg, DEFAULT_VECTOR, 'x', 'X', seg.sourceWidth, seg.sourceHeight));
       candidates.push(
         vectorizeQuantized(
           seg,
@@ -137,7 +137,7 @@ describe('segmentation and reconstruction', () => {
           'X',
           seg.sourceWidth,
           seg.sourceHeight,
-          { colors: DEFAULT_VECTOR.paletteSize, epsilon: 1.2, precision: 2, gradientMinArea: 500, minRegionArea: 48, smoothPasses: 3, contourSmooth: DEFAULT_VECTOR.contourSmooth },
+          { colors: DEFAULT_VECTOR.paletteSize, epsilon: 1.2, precision: 2, gradientMinArea: 500, minRegionArea: 48, smoothPasses: 3, preSmooth: true, contourSmooth: DEFAULT_VECTOR.contourSmooth },
           true,
         ),
       );
