@@ -14,6 +14,8 @@ object.
 > See [`output/reference/`](output/reference/) for the generated files, the ZIP
 > and the comparison report.
 
+> 🇮🇷 **راهنمای گام‌به‌گام فارسی:** [`docs/TUTORIAL.fa.md`](docs/TUTORIAL.fa.md)
+
 ---
 
 ## Why it looks like the render
