@@ -74,7 +74,7 @@ export type VectorEngine = 'contour' | 'quantized' | 'hybrid';
 
 /** Tuning for the vector reconstruction. */
 export interface VectorSettings {
-  preset: 'compact' | 'balanced' | 'high' | 'maximum' | 'custom';
+  preset: 'editable' | 'compact' | 'balanced' | 'high' | 'maximum' | 'custom';
   /**
    * Which reconstruction engine to use:
    *  contour   – layered colour tracing (crisp edges, flat shading)
@@ -297,9 +297,34 @@ export interface RunRequest {
 }
 
 export const VECTOR_PRESETS: Record<Exclude<VectorSettings['preset'], 'custom'>, VectorSettings> = {
+  /**
+   * Default. Few, smooth, gradient-filled shapes — the output a designer can
+   * actually edit in Figma, without giving up the render's soft lighting.
+   */
+  editable: {
+    preset: 'editable',
+    engine: 'quantized',
+    paletteSize: 22,
+    contourSmooth: 3,
+    upscale: 3,
+    layerDifference: 22,
+    filterSpeckle: 14,
+    colorPrecision: 8,
+    pathPrecision: 2,
+    cornerThreshold: 60,
+    lengthThreshold: 4,
+    spliceThreshold: 45,
+    maskTrim: 0.65,
+    edgeExtend: 4,
+    erode: 2,
+    maskSmoothing: 3,
+    optimize: true,
+    lighting: false,
+    lightingStrength: 0,
+  },
   compact: {
     preset: 'compact',
-    engine: 'hybrid',
+    engine: 'quantized',
     paletteSize: 14,
     contourSmooth: 2,
     upscale: 2,
@@ -392,4 +417,4 @@ export const DEFAULT_DETECTION: DetectionSettings = {
   thresholdMode: 'auto',
 };
 
-export const DEFAULT_VECTOR: VectorSettings = VECTOR_PRESETS.balanced;
+export const DEFAULT_VECTOR: VectorSettings = VECTOR_PRESETS.editable;

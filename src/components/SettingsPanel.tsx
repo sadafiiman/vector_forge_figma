@@ -51,7 +51,7 @@ function Range({
 }
 
 export function SettingsPanel({ detection, vector, disabled, onDetection, onVector, onApplyPreset }: Props) {
-  const presets: Exclude<VectorSettings['preset'], 'custom'>[] = ['compact', 'balanced', 'high', 'maximum'];
+  const presets: Exclude<VectorSettings['preset'], 'custom'>[] = ['editable', 'compact', 'balanced', 'high', 'maximum'];
   return (
     <div className="stack">
       <div>
@@ -69,13 +69,15 @@ export function SettingsPanel({ detection, vector, disabled, onDetection, onVect
           ))}
         </div>
         <p className="small muted" style={{ marginTop: 8 }}>
-          {vector.preset === 'compact'
-            ? 'Fewest paths — poster-flat and quick.'
-            : vector.preset === 'balanced'
-              ? 'Default: layered colour tracing, refined where it helps.'
-              : vector.preset === 'high'
-                ? 'More shading layers and a larger palette.'
-                : 'Maximum fidelity + largest files; no optimiser.'}
+          {vector.preset === 'editable'
+            ? 'Default. Few smooth shapes with fitted gradients — built for Figma editing.'
+            : vector.preset === 'compact'
+              ? 'Smallest files, flat poster look, quickest run.'
+              : vector.preset === 'balanced'
+                ? 'Per-object choice between tracing and gradient regions.'
+                : vector.preset === 'high'
+                  ? 'More shading detail than balanced.'
+                  : 'Maximum pixel fidelity; hundreds of paths, largest files.'}
         </p>
       </div>
 
